@@ -2,7 +2,7 @@ name: Unit Test
 
 on:
   push:
-    branch: ["dev","ci-net5"]
+    branch: ["dev","ci-net10"]
   pull_request:
     branch: ["dev","master"]
 
@@ -12,12 +12,12 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v2
+      uses: actions/checkout@v4
       
     - name: Setup .NET
-      uses: actions/setup-dotnet@v1
+      uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 5.0.*
+        dotnet-version: 10.0.x
     - name: Install dependencies
       run: dotnet restore src/
     
@@ -31,7 +31,7 @@ jobs:
       run: dotnet test src/
 
     - name: Upload artifact
-      uses: actions/upload-artifact@v2
+      uses: actions/upload-artifact@v4
       with:
         name: Canary-Artifact
         path: AutumnBox-Canary # or path/to/artifact

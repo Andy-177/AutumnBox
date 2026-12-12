@@ -5,9 +5,6 @@ using AutumnBox.Basic.Device.Management.OS;
 using AutumnBox.Basic.Device.ManagementV2.OS;
 using AutumnBox.Basic.MultipleDevices;
 using AutumnBox.Leafx.Container.Support;
-using Microsoft.AppCenter;
-using Microsoft.AppCenter.Analytics;
-using Microsoft.AppCenter.Crashes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -113,12 +110,6 @@ namespace AutumnBox.GUI.Services.Impl
         private static void TrackDevicesInfo(IEnumerable<IDevice> devices)
         {
             if (devices.Count() == 0) return;
-            var devicesChangedData = new Dictionary<string, string>()
-                {
-                        { "Count of Devices",devices.Count().ToString()},
-                };
-
-            Analytics.TrackEvent("Devices Changed", devicesChangedData);
 
             if (!Program.CliOptions.DeviceReport) return;
             Task.Run(() =>
@@ -132,22 +123,10 @@ namespace AutumnBox.GUI.Services.Impl
                         try
                         {
                             if (reportedDevice.Contains(device.SerialNumber)) return;
-                            var buildReader = new CachedBuildReader(device, executor, true);
 
-                            var buildPropData = new Dictionary<string, string>()
-                            {
-                                    { "Android Version",buildReader.Get(BuildPropKeys.AndroidVersion)},
-                                    { "Model",buildReader.Get(BuildPropKeys.Model)},
-                                    { "Brand",buildReader.Get(BuildPropKeys.Brand)},
-                            };
-
-                            Analytics.TrackEvent("Using Device", buildPropData);
                             reportedDevice.Add(device.SerialNumber);
                         }
-                        catch (Exception e)
-                        {
-                            Crashes.TrackError(e);
-                        }
+                        catch (Exception) { }
                     }
                 }
             });

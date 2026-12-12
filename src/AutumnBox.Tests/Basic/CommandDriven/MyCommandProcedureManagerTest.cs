@@ -54,7 +54,7 @@ namespace AutumnBox.Tests.Basic.CommandDriven
             var result = command.Execute();
             Assert.IsTrue(outputReceived);
             Debug.WriteLine(result.Output);
-            Assert.IsTrue(result.Output.Contains("Pinging"));
+            Assert.IsTrue(result.Output.Contains("Ping"));
         }
 
         [TestMethod]

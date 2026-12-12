@@ -3,40 +3,14 @@ using AutumnBox.GUI.Services;
 using AutumnBox.GUI.Views.Controls;
 using AutumnBox.Logging;
 using AutumnBox.OpenFramework;
-using HandyControl.Data;
-using HandyControl.Tools;
 using System;
 using System.IO;
-using System.Linq;
-using System.Management;
 
 namespace AutumnBox.GUI.Util.Loader
 {
     sealed class GeneralAppLoader : AbstractAppLoader
     {
 #pragma warning disable IDE0051 // 删除未使用的私有成员
-
-        private SystemVersionInfo GetSystemVersionInfo()
-        {
-            var managementClass = new ManagementClass("Win32_OperatingSystem");
-            var instances = managementClass.GetInstances();
-            foreach (var instance in instances)
-            {
-                if (instance["Version"] is string version)
-                {
-                    var nums = version.Split('.').Select(int.Parse).ToList();
-                    var info = new SystemVersionInfo(nums[0], nums[1], nums[2]);
-                    return info;
-                }
-            }
-            return default(SystemVersionInfo);
-        }
-
-        [Step(2)]
-        private void InitHandyControl()
-        {
-            ConfigHelper.Instance.SystemVersionInfo = GetSystemVersionInfo();
-        }
 
         [Step(6)]
         private void InitializeLanguageSystem(ILanguageManager languageManager, ISettings settings, IStorageManager storageManager)

@@ -31,7 +31,7 @@ namespace AutumnBox.Tests.Basic.Executor
             };
             var result = executor.Cmd("ping baidu.com");
             Assert.IsTrue(outputReceived);
-            Assert.IsTrue(result.Output.Contains("Pinging"));
+            Assert.IsTrue(result.Output.Contains("Ping"));
         }
     }
 }

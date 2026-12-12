@@ -7,7 +7,7 @@ $NugetPackOutputDir = [System.IO.Path]::Combine($PSScriptRoot,"packages")
 $API_KEY_FILE = [System.IO.Path]::Combine($PSScriptRoot,"API_KEY")
 
 function Build-SDK(){
-    dotnet build $NetCoreSDK -o "$TmpDir/netcore31" -c SDK
+    dotnet build $NetCoreSDK -o "$TmpDir/net10" -c SDK
     &$NugetExe pack $Nuspec -OutputDirectory $NugetPackOutputDir
 }
 function Push-SDK($version){

@@ -29,20 +29,11 @@ namespace AutumnBox.OpenFramework.Management.ExtTask
                     procedure.Source = source;
                     procedure.Args = args;
 
-                    TrackRunExtension(info);
-
                     return procedure.Run();
                 }
                 catch (Exception e)
                 {
                     SLogger.Warn("ExtensionTask", "Uncaught error", e);
-
-                    Microsoft.AppCenter.Analytics.Analytics.TrackEvent("Extension Error", new Dictionary<string, string>()
-                    {
-                        { "Name",info.Name()},
-                        { "Id",info.Id},
-                        { "Exception",e.ToString()}
-                    });
 
                     var text = ClassTextReaderCache.Acquire(typeof(ExtensionTaskFactory));
                     var extFullName = info.Name();
@@ -52,29 +43,6 @@ namespace AutumnBox.OpenFramework.Management.ExtTask
                     return default;
                 }
             });
-        }
-
-        private static void TrackRunExtension(IExtensionInfo info)
-        {
-            try
-            {
-                switch (info.Id)
-                {
-                    case "EAutumnBoxAdFetcher":
-                    case "EDonateCardRegister":
-                    case "EAutumnBoxUpdateChecker":
-                        break;
-                    default:
-                        Microsoft.AppCenter.Analytics.Analytics.TrackEvent("Run Extension", new Dictionary<string, string>()
-                            {
-                                { "Name",info.Name()},
-                                { "Id",info.Id},
-                                { "Author",info.Author()}
-                            });
-                        break;
-                }
-            }
-            catch { }
         }
     }
 }

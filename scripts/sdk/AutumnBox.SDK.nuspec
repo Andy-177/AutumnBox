@@ -20,7 +20,7 @@
     <!-- <file src="tmp\net45\AutumnBox.Core.dll" target="lib/net45"/>
     <file src="tmp\net45\AutumnBox.Core.xml" target="lib/net45"/> -->
 
-    <file src="tmp\netcore31\AutumnBox.Core.dll" target="lib/netcoreapp3.1"/>
-    <file src="tmp\netcore31\AutumnBox.Core.xml" target="lib/netcoreapp3.1"/>
+    <file src="tmp\net10\AutumnBox.Core.dll" target="lib/net10.0-windows10.0.0"/>
+    <file src="tmp\net10\AutumnBox.Core.xml" target="lib/net10.0-windows10.0.0"/>
   </files>
 </package>

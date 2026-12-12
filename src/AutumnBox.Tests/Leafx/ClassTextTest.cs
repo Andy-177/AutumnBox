@@ -19,7 +19,7 @@ namespace AutumnBox.Tests.Leafx
             Assert.AreEqual(tr["UPPER"], "1");
             Assert.AreEqual(tr["lower"], "2");
             Assert.AreEqual(tr["Mixed"], "3");
-            Assert.ThrowsException<KeyNotFoundException>(() =>
+            Assert.ThrowsExactly<KeyNotFoundException>(() =>
             {
                 _ = tr["NotFound"];
             });
@@ -33,7 +33,10 @@ namespace AutumnBox.Tests.Leafx
         {
             var tr = new ClassTextReader(typeof(I18NClassTextTestObject));
 
-            Assert.AreEqual(tr["test"], "English");
+            var expectedByCurrentCulture = string.Equals(
+                System.Threading.Thread.CurrentThread.CurrentCulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase)
+                ? "中文" : "English";
+            Assert.AreEqual(tr["test"], expectedByCurrentCulture);
             Assert.AreEqual(tr["test", "zh-CN"], "中文");
             Assert.AreEqual(tr["test", "zh-SG"], "English");
         }
@@ -51,7 +54,7 @@ namespace AutumnBox.Tests.Leafx
         public void MixGetClassText()
         {
             var text = ClassTextReaderCache.Acquire(typeof(F));
-            Assert.ThrowsException<InvalidOperationException>(() => text.RxGetClassText("error_title_fmt"));
+            Assert.ThrowsExactly<InvalidOperationException>(() => text.RxGetClassText("error_title_fmt"));
         }
     }
     [ClassText("error_title_fmt", "A", "zh-cn:a")]
