@@ -6,6 +6,8 @@
              xmlns:viewmodel="clr-namespace:AutumnBox.GUI.ViewModels"
              mc:Ignorable="d" 
              FontSize="12"
+             Background="White"
+             Foreground="Black"
              FontFamily="{DynamicResource AutumnBox.Font}"
              d:DesignWidth="800">
     <UserControl.DataContext>
