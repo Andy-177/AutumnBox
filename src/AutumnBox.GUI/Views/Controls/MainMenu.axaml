@@ -1,0 +1,81 @@
+<UserControl x:Class="AutumnBox.GUI.Views.Controls.MainMenu"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:viewmodel="clr-namespace:AutumnBox.GUI.ViewModels"
+             mc:Ignorable="d" 
+             d:DesignWidth="800">
+    <UserControl.DataContext>
+        <viewmodel:VMMainMenu/>
+    </UserControl.DataContext>
+    <Menu VerticalAlignment="Center" DockPanel.Dock="Left" Background="Transparent">
+        <MenuItem Header="{DynamicResource Menu.File}">
+            <!--<MenuItem Header="{DynamicResource Menu.Restart}" Command="{Binding Restart}"/>-->
+            <MenuItem Command="{Binding Exit}" Header="{DynamicResource Menu.Exit}">
+                <MenuItem.Icon>
+                    <Image Source="avares://AutumnBox.GUI/Resources/Icons/Menu/exit.png"></Image>
+                </MenuItem.Icon>
+            </MenuItem>
+        </MenuItem>
+        <MenuItem Header="{DynamicResource Menu.Edit}">
+            <MenuItem Header="{DynamicResource Menu.Settings}" Command="{Binding ShowWindowDialog}" CommandParameter="Settings">
+                <MenuItem.Icon>
+                    <Image Source="avares://AutumnBox.GUI/Resources/Icons/Menu/settings.png"></Image>
+                </MenuItem.Icon>
+            </MenuItem>
+        </MenuItem>
+        <MenuItem Header="{DynamicResource Menu.Terminatal}">
+            <MenuItem Header="{DynamicResource Menu.CMD}" Command="{Binding OpenShell}" CommandParameter="cmd.exe">
+                <MenuItem.Icon>
+                    <Image Source="avares://AutumnBox.GUI/Resources/Icons/Menu/cmd.png"></Image>
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource Menu.PS}" Command="{Binding OpenShell}" CommandParameter="powershell.exe">
+                <MenuItem.Icon>
+                    <Image Source="avares://AutumnBox.GUI/Resources/Icons/Menu/powershell.png"></Image>
+                </MenuItem.Icon>
+            </MenuItem>
+        </MenuItem>
+
+        <MenuItem Header="{DynamicResource Menu.Extension}">
+            <MenuItem Header="{DynamicResource Menu.ExtensionHelp}" Command="{Binding HowToInstallExtension}" />
+            <MenuItem Header="{DynamicResource Menu.DlExt}" Command="{Binding ExtensionStore}"/>
+            <MenuItem Header="{DynamicResource Menu.InstallExtension}" Command="{Binding InstallExtension}"/>
+            <MenuItem Header="{DynamicResource Menu.OpenExtFloder}" Command="{Binding OpenExtFloder}"/>
+        </MenuItem>
+        <MenuItem Header="{DynamicResource Menu.Debug}">
+            <MenuItem Command="{Binding ShowWindow}" CommandParameter="LogEasy" Header="{DynamicResource Menu.LoggingWindow}">
+                <MenuItem.Icon>
+                    <Image Source="avares://AutumnBox.GUI/Resources/Icons/Menu/debug.png"></Image>
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource Menu.DebugMode}" ToggleType="CheckBox" IsChecked="{Binding DebugMode}"/>
+            <MenuItem Header="{DynamicResource Menu.ShowLoggingWindowNextTime}" ToggleType="CheckBox" IsChecked="{Binding ShowDebugWindowNextTime}"/>
+            <MenuItem Header="{DynamicResource Menu.DevDocs}" Command="{Binding OpenGoUrl}" CommandParameter="{DynamicResource AGoExtensionDevelopDoc}"/>
+            <MenuItem Header="{DynamicResource Menu.Libs}" Command="{Binding ViewLibs}"/>
+            <MenuItem Header="{DynamicResource Menu.RefreshHome}" Command="{Binding RefreshHomeContent}"/>
+        </MenuItem>
+
+        <MenuItem Header="{DynamicResource Menu.Help}">
+            <MenuItem Header="{DynamicResource Menu.Donate}" Command="{Binding ShowWindowDialog}" CommandParameter="Donate">
+                <MenuItem.Icon>
+                    <Image Source="avares://AutumnBox.GUI/Resources/Icons/Menu/donate.png"></Image>
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource Menu.Guide}" Command="{Binding ViewGuide}">
+                <MenuItem.Icon>
+                    <Image Source="avares://AutumnBox.GUI/Resources/Icons/Menu/guide-book.png"></Image>
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource Menu.OfficialWebsite}" Command="{Binding OpenUrl}" CommandParameter="{DynamicResource URL.OfficiWebsite}">
+                <MenuItem.Icon>
+                    <Image Source="avares://AutumnBox.GUI/Resources/Icons/Menu/icon.png"></Image>
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource Menu.CheckUpdate}" Command="{Binding UpdateCheck}"/>
+            <MenuItem Header="{DynamicResource Menu.OpenSource}" Command="{Binding ShowWindowDialog}" CommandParameter="OpenSource"/>
+            <MenuItem Header="{DynamicResource Menu.About}" Command="{Binding ShowWindowDialog}" CommandParameter="About"/>
+        </MenuItem>
+    </Menu>
+</UserControl>

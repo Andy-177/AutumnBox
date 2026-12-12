@@ -1,0 +1,13 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                            xmlns:s="clr-namespace:System;assembly=mscorlib"
+                    xmlns:local="clr-namespace:AutumnBox.GUI.Resources">
+    <s:String x:Key="URL.OSRepo">https://github.com/zsh2401/AutumnBox</s:String>
+    <s:String x:Key="URL.WEBOSRepo">https://github.com/zsh2401/www.atmb.top</s:String>
+    <s:String x:Key="URL.Donate">http://atmb.top/donate</s:String>
+    <s:String x:Key="URL.DonateWithPaypal">https://www.paypal.com/paypalme/zsh2401</s:String>
+    <s:String x:Key="URL.About">http://atmb.top/about</s:String>
+
+
+    <s:String x:Key="URL.OfficiWebsite">http://atmb.top</s:String>
+</ResourceDictionary>

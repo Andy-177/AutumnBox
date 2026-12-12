@@ -1,13 +1,14 @@
-﻿/*************************************************
+/*************************************************
 ** auth： zsh2401@163.com
 ** date:  2018/8/15 17:57:19 (UTC +8:00)
 ** desc： ...
 *************************************************/
 
 using AutumnBox.GUI.MVVM;
+using System.Windows.Input;
 using AutumnBox.GUI.Util.UI;
 using AutumnBox.Logging;
-using System.Windows.Input;
+using Avalonia.Input;
 
 namespace AutumnBox.GUI.ViewModels
 {

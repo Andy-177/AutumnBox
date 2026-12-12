@@ -1,0 +1,34 @@
+<custom:NiceWindow
+    xmlns:custom="clr-namespace:AutumnBox.GUI.Views.Custom"
+    x:Class="AutumnBox.GUI.Views.Windows.LeafWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:viewmodel="clr-namespace:AutumnBox.GUI.ViewModels"
+        Icon="{Binding Icon, Converter={StaticResource ByteArrayToWindowIconConverter}}"
+         Height="250" Width="350"
+        FontFamily="{DynamicResource AutumnBox.Font}"
+                         ShowInTaskbar="True"
+    Background="{DynamicResource RegionBrush}"
+        WindowStartupLocation="CenterOwner"
+           HostToken="{Binding Token}"
+    CanResize="False"
+        Title="{Binding Title}">
+
+    <Window.DataContext>
+        <viewmodel:VMLeafUI/>
+    </Window.DataContext>
+    <Grid>
+        <DockPanel>
+            <StackPanel DockPanel.Dock="Top" Margin="5" VerticalAlignment="Top">
+                <ProgressBar IsVisible="{Binding LoadingLineVisible}" Margin="0" Value="110" Maximum="200" IsIndeterminate="True"/>
+                <ProgressBar IsVisible="{Binding ProgressBarVisible}" BorderBrush="Transparent" Background="Transparent"  Value="{Binding Progress}"/>
+                <Separator Margin="0,0,0,0"/>
+                <TextBlock Margin="2" Text="{Binding StatusInfo}" FontSize="30" />
+            </StackPanel>
+            <TextBox Margin="5" DockPanel.Dock="Bottom"
+                     VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
+                     ScrollViewer.VerticalScrollBarVisibility="Visible" ScrollViewer.HorizontalScrollBarVisibility="Visible"
+                     TextAlignment="Justify" IsReadOnly="True" Text="{Binding DetailsContent,Mode=OneWay}" TextChanged="DetailsTextBoxTextChanged"/>
+        </DockPanel>
+    </Grid>
+</custom:NiceWindow>

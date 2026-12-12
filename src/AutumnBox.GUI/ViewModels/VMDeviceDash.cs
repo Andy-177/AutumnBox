@@ -1,8 +1,11 @@
-﻿using AutumnBox.Basic.Calling;
+using AutumnBox.Basic.Calling;
+using System.Windows.Input;
 using AutumnBox.Basic.Device;
 using AutumnBox.Basic.Device.ManagementV2.OS;
 using AutumnBox.GUI.MVVM;
 using AutumnBox.GUI.Services;
+using AutumnBox.GUI.Util;
+using AutumnBox.GUI.Util;
 
 using AutumnBox.Leafx.ObjectManagement;
 using AutumnBox.Logging;
@@ -364,7 +367,7 @@ namespace AutumnBox.GUI.ViewModels
         }
         private void RefreshStateString()
         {
-            StateString = App.Current.Resources[$"Dash.State.{Device.State}"].ToString();
+            StateString = AppResourceHelper.GetString($"Dash.State.{Device.State}");
         }
         private void RefreshBuild()
         {
@@ -389,7 +392,7 @@ namespace AutumnBox.GUI.ViewModels
         }
         private void Reset()
         {
-            StateString = App.Current.Resources["Dash.State.NoDevice"].ToString();
+            StateString = AppResourceHelper.GetString("Dash.State.NoDevice");
             CpuUsed = 0;
             BatteryLevel = 0;
             CpuCoreNumber = 0;

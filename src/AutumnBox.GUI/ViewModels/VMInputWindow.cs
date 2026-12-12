@@ -1,6 +1,8 @@
-﻿using AutumnBox.GUI.MVVM;
+using AutumnBox.GUI.MVVM;
+using AutumnBox.GUI.Util;
+using AutumnBox.GUI.Util;
 using System;
-using System.Windows.Media;
+using Avalonia.Media;
 
 namespace AutumnBox.GUI.ViewModels
 {
@@ -11,7 +13,7 @@ namespace AutumnBox.GUI.ViewModels
             get { return _hint; }
             set
             {
-                _hint = App.Current.Resources[value] as string ?? value;
+                _hint = AppResourceHelper.GetString(value) ?? value;
                 RaisePropertyChanged();
             }
         }

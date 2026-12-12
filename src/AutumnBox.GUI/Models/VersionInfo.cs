@@ -1,10 +1,10 @@
-﻿using AutumnBox.GUI.MVVM;
+using AutumnBox.GUI.MVVM;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Media;
+using Avalonia.Media;
 
 namespace AutumnBox.GUI.Models
 {

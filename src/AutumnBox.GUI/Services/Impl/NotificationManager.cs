@@ -1,7 +1,11 @@
-﻿using AutumnBox.Leafx.Container.Support;
-using HandyControl.Controls;
+﻿using AutumnBox.GUI.Util;
+using AutumnBox.GUI.Views.Custom;
+using AutumnBox.Leafx.Container.Support;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Notifications;
+using Avalonia.Threading;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -15,6 +19,8 @@ namespace AutumnBox.GUI.Services.Impl
 
         public string Token { get; set; }
 
+        private static readonly Dictionary<Window, WindowNotificationManager> managers = new Dictionary<Window, WindowNotificationManager>();
+
         private Task WaitForTokenLoaded()
         {
             return Task.Run(() =>
@@ -26,71 +32,72 @@ namespace AutumnBox.GUI.Services.Impl
             });
         }
 
+        private WindowNotificationManager? GetManager(bool global)
+        {
+            var window = global
+                ? App.Current.MainWindow
+                : WindowTokenRegistry.Get(Token) ?? App.Current.MainWindow;
+            if (window == null) return null;
+            if (!managers.TryGetValue(window, out var manager))
+            {
+                manager = new WindowNotificationManager(window);
+                managers[window] = manager;
+            }
+            return manager;
+        }
+
+        private void Show(NotificationType type, string msg)
+        {
+            var global = Program.CliOptions.GlobalNotification;
+            GetManager(global)?.Show(new Notification
+            {
+                Type = type,
+                Message = msg,
+                Expiration = TimeSpan.FromSeconds(4)
+            });
+        }
+
         public async void Info(string msg)
         {
             await WaitForTokenLoaded();
-            App.Current.Dispatcher.Invoke(() =>
-            {
-                if (Program.CliOptions.GlobalNotification)
-                {
-                    Growl.InfoGlobal(msg);
-                }
-                else
-                {
-                    Growl.Info(msg, Token);
-                }
-            });
+            Dispatcher.UIThread.Invoke(() => Show(NotificationType.Information, msg));
         }
 
         public async void Warn(string msg)
         {
             await WaitForTokenLoaded();
-            App.Current.Dispatcher.Invoke(() =>
-            {
-                if (Program.CliOptions.GlobalNotification)
-                    Growl.WarningGlobal(msg);
-                else
-                    Growl.Warning(msg, Token);
-            });
+            Dispatcher.UIThread.Invoke(() => Show(NotificationType.Warning, msg));
         }
 
         public Task<bool> Ask(string msg)
         {
             return Task.Run(() =>
              {
-                 WaitForTokenLoaded();
-                 bool? result = null;
-                 App.Current.Dispatcher.Invoke(() =>
+                 WaitForTokenLoaded().GetAwaiter().GetResult();
+                 bool result = false;
+                 Dispatcher.UIThread.Invoke(() =>
                  {
-                     Growl.Ask(ParseMsg(msg), (_result) =>
-                     {
-                         result = _result;
-                         return true;
-                     }, Token);
+                     var window = GetManager(Program.CliOptions.GlobalNotification) != null
+                         ? (WindowTokenRegistry.Get(Token) ?? App.Current.MainWindow)
+                         : App.Current.MainWindow;
+                     result = UserMessageBox.Show(window, ParseMsg(msg), string.Empty, UserMessageBoxButtons.YesNo)
+                         == UserMessageBoxResult.Yes;
                  });
-                 while (result == null)
-                 {
-                     Thread.Sleep(STATE_CHECK_INTERVAL);
-                 }
-                 return result == true;
+                 return result;
              });
         }
 
         public async void Success(string msg)
         {
             await WaitForTokenLoaded();
-            App.Current.Dispatcher.Invoke(() =>
-            {
-                if (Program.CliOptions.GlobalNotification)
-                    Growl.SuccessGlobal(ParseMsg(msg));
-                else
-                    Growl.Success(ParseMsg(msg), Token);
-            });
+            Dispatcher.UIThread.Invoke(() => Show(NotificationType.Success, ParseMsg(msg)));
         }
 
         private string ParseMsg(string msg)
         {
-            return App.Current.Resources[msg]?.ToString() ?? msg;
+            return App.Current.Resources.TryGetResource(msg, null, out var value)
+                ? value?.ToString() ?? msg
+                : msg;
         }
     }
 }

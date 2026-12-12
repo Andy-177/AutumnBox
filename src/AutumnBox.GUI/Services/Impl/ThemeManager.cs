@@ -17,8 +17,10 @@ using AutumnBox.GUI.Util;
 using AutumnBox.Leafx.Container.Support;
 using AutumnBox.Leafx.ObjectManagement;
 using AutumnBox.Logging;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Styling;
 using System;
-using System.Windows;
 
 namespace AutumnBox.GUI.Services.Impl
 {
@@ -42,14 +44,10 @@ namespace AutumnBox.GUI.Services.Impl
 
         public ThemeManager(ISettings settings)
         {
-            LightTheme = new ResourceDictionary()
-            {
-                Source = new Uri("pack://application:,,,/AutumnBox.GUI;component/Resources/Themes/ThemeLight.xaml")
-            };
-            DarkTheme = new ResourceDictionary()
-            {
-                Source = new Uri("pack://application:,,,/AutumnBox.GUI;component/Resources/Themes/ThemeDark.xaml")
-            };
+            LightTheme = (ResourceDictionary)Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(
+                new Uri("avares://AutumnBox.GUI/Resources/Themes/ThemeLight.axaml"), null);
+            DarkTheme = (ResourceDictionary)Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(
+                new Uri("avares://AutumnBox.GUI/Resources/Themes/ThemeDark.axaml"), null);
             _themeMode = settings.Theme;
         }
         public void Initialize()
@@ -70,6 +68,9 @@ namespace AutumnBox.GUI.Services.Impl
         private void ApplyTheme(ResourceDictionary themeDictionary)
         {
             App.Current.Resources.MergedDictionaries[INDEX_OF_THEME] = themeDictionary;
+            App.Current.RequestedThemeVariant = themeDictionary == DarkTheme
+                ? ThemeVariant.Dark
+                : ThemeVariant.Light;
         }
         ~ThemeManager()
         {

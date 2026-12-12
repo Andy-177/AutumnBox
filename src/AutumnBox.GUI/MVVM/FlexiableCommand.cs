@@ -1,10 +1,11 @@
-﻿/*************************************************
+/*************************************************
 ** auth： zsh2401@163.com
 ** date:  2018/8/16 12:30:46 (UTC +8:00)
 ** desc： ...
 *************************************************/
 using System;
 using System.Windows.Input;
+using Avalonia.Input;
 
 namespace AutumnBox.GUI.MVVM
 {

@@ -1,9 +1,9 @@
-﻿using AutumnBox.GUI.Services.Impl.Arcylic;
+using AutumnBox.GUI.Services.Impl.Arcylic;
 using AutumnBox.GUI.Services.Impl.OS;
 using AutumnBox.Leafx.Container.Support;
 using System;
 using System.Security.Principal;
-using System.Windows;
+using Avalonia.Controls;
 
 namespace AutumnBox.GUI.Services.Impl
 {

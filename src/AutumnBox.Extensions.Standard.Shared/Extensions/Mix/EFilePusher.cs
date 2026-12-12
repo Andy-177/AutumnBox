@@ -29,20 +29,10 @@ namespace AutumnBox.CoreModules.Extensions.Mix
             var text = ClassTextReaderCache.Acquire<EFilePusher>();
 
             ui.Show();
-            bool? dialogResult = null;
-            string selectedFile = null;
-            ui.RunOnUIThread(() =>
-            {
-                Microsoft.Win32.OpenFileDialog fileDialog = new Microsoft.Win32.OpenFileDialog();
-                fileDialog.Reset();
-                fileDialog.Title = text["title"];
-                fileDialog.Filter = text["filter"];
-                fileDialog.Multiselect = false;
-                dialogResult = fileDialog.ShowDialog();
-                selectedFile = fileDialog.FileName;
-            });
-
-            if (dialogResult != true) ui.EShutdown();
+            var pickedFiles = FilePickerHelper.PickFiles(text["title"], false,
+                ("Any file", new[] { "*.*" }));
+            if (pickedFiles.Count == 0) ui.EShutdown();
+            string selectedFile = pickedFiles[0];
             FileInfo fileInfo = new FileInfo(selectedFile);
 
             executor.OutputReceived += (s, e) => ui.WriteLineToDetails(e.Text);

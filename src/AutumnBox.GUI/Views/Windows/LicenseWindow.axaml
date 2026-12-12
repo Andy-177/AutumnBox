@@ -1,0 +1,21 @@
+<custom:NiceWindow
+    xmlns:custom="clr-namespace:AutumnBox.GUI.Views.Custom"
+    x:Class="AutumnBox.GUI.Views.Windows.LicenseWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+    WindowStartupLocation="CenterOwner"
+    FontFamily="{DynamicResource AutumnBox.Font}"
+        ShowInTaskbar="False"
+    Background="{DynamicResource RegionBrush}"
+    CanResize="False"
+        Title="{DynamicResource UserLicense.Name}" Height="300" Width="400">
+    <DockPanel Margin="5">
+        <TextBlock DockPanel.Dock="Top" Text="{DynamicResource UserLicense.Name}" FontSize="25"/>
+        <TextBox DockPanel.Dock="Bottom" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+         ScrollViewer.VerticalScrollBarVisibility="Auto" TextWrapping="Wrap" Background="Transparent" IsReadOnly="True" Text="{DynamicResource UserLicense.Content}"/>
+
+    </DockPanel>
+</custom:NiceWindow>

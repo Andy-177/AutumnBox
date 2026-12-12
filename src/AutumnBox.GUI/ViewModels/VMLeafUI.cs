@@ -1,17 +1,19 @@
-﻿using AutumnBox.GUI.MVVM;
+using AutumnBox.GUI.MVVM;
 using AutumnBox.GUI.Services;
+using AutumnBox.GUI.Util;
+using AutumnBox.GUI.Views.Custom;
 using AutumnBox.GUI.Views.SubWindowViews;
 using AutumnBox.GUI.Views.Windows;
 using AutumnBox.Leafx.ObjectManagement;
 using AutumnBox.Logging;
 using AutumnBox.OpenFramework.Extension;
 using AutumnBox.OpenFramework.Open.LKit;
-using HandyControl.Controls;
+using Avalonia.Controls;
+using Avalonia.Threading;
 using System;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Windows;
 
 namespace AutumnBox.GUI.ViewModels
 {
@@ -27,7 +29,7 @@ namespace AutumnBox.GUI.ViewModels
             Shutdown = 3,
             Unfinished = 4,
         }
-        public Visibility LoadingLineVisibility
+        public bool LoadingLineVisible
         {
             get => lv; set
             {
@@ -35,7 +37,7 @@ namespace AutumnBox.GUI.ViewModels
                 RaisePropertyChanged();
             }
         }
-        private Visibility lv;
+        private bool lv;
 
         [AutoInject]
         IOperatingSystemService operatingSystemService = null;
@@ -43,7 +45,7 @@ namespace AutumnBox.GUI.ViewModels
         [AutoInject]
         ISubWindowDialogManager subWindowDialogManager = null;
 
-        public Visibility ProgressBarVisibility
+        public bool ProgressBarVisible
         {
             get => _pbv; set
             {
@@ -51,7 +53,7 @@ namespace AutumnBox.GUI.ViewModels
                 RaisePropertyChanged();
             }
         }
-        private Visibility _pbv = Visibility.Hidden;
+        private bool _pbv = false;
 
         private State CurrentState { get; set; } = State.Initing;
 
@@ -90,7 +92,7 @@ namespace AutumnBox.GUI.ViewModels
         {
             lock (detailsLock)
             {
-                App.Current.Dispatcher.Invoke(() =>
+                Dispatcher.UIThread.Invoke(() =>
                 {
                     detailsBuilder.Append(newLineAtEnd ? $"{content?.ToString()}\n" : content?.ToString());
                     RaisePropertyChanged(nameof(DetailsContent));
@@ -116,20 +118,20 @@ namespace AutumnBox.GUI.ViewModels
                 if (value <= 0)
                 {
                     _progress = 0;
-                    LoadingLineVisibility = Visibility.Visible;
-                    ProgressBarVisibility = Visibility.Hidden;
+                    LoadingLineVisible = true;
+                    ProgressBarVisible = false;
                     RaisePropertyChanged();
                     return;
                 }
                 else if (value < 100)
                 {
-                    LoadingLineVisibility = Visibility.Hidden;
-                    ProgressBarVisibility = Visibility.Visible;
+                    LoadingLineVisible = false;
+                    ProgressBarVisible = true;
                 }
                 if (value == 100)
                 {
-                    LoadingLineVisibility = Visibility.Collapsed;
-                    ProgressBarVisibility = Visibility.Collapsed;
+                    LoadingLineVisible = false;
+                    ProgressBarVisible = false;
                 }
                 _progress = value;
                 RaisePropertyChanged();
@@ -234,23 +236,19 @@ namespace AutumnBox.GUI.ViewModels
                 return;
             }
             RaisePropertyChangedOnUIThread = true;
-            Title = App.Current.Resources["LeafUI.DefaultTitle"] as string ?? "Default Title";
+            Title = AppResourceHelper.GetString("LeafUI.DefaultTitle") ?? "Default Title";
             Progress = -1;
-            StatusInfo = App.Current.Resources["LeafUI.StatusExecuting"] as string ?? "Executing";
+            StatusInfo = AppResourceHelper.GetString("LeafUI.StatusExecuting") ?? "Executing";
             StatusDescription = "--";
             Icon = new byte[0];
             Copy = new FlexiableCommand(() =>
             {
-                try
-                {
-                    Clipboard.SetText(DetailsContent);
-                }
-                catch { }
+                _ = ClipboardHelper.SetTextAsync(DetailsContent);
             });
             CurrentState = State.Ready;
         }
 
-        private void OnLeafWindowClosing(object sender, System.ComponentModel.CancelEventArgs e)
+        private void OnLeafWindowClosing(object sender, WindowClosingEventArgs e)
         {
             if (CurrentState == State.Shutdown || CurrentState == State.Finished || CurrentState == State.Unfinished)
             {
@@ -277,14 +275,14 @@ namespace AutumnBox.GUI.ViewModels
                 }
                 else
                 {
-                    Println(App.Current.Resources["LeafUICannotStop"]?.ToString() ?? "");
+                    Println(AppResourceHelper.GetString("LeafUICannotStop") ?? "");
                 }
             }
         }
 
         public void EnableHelpBtn(Action callback)
         {
-            View.Dispatcher.Invoke(() =>
+            Dispatcher.UIThread.Invoke(() =>
             {
                 operatingSystemService.EnableHelpButton(View, callback);
             });
@@ -293,10 +291,10 @@ namespace AutumnBox.GUI.ViewModels
         public void Finish(int exitCode = 0)
         {
             if (CurrentState == State.Shutdown || CurrentState == State.Finished) return;
-            App.Current.Dispatcher.Invoke(() =>
+            Dispatcher.UIThread.Invoke(() =>
             {
-                Finish(App.Current.Resources["LeafUITipCode" + exitCode] as string
-                    ?? App.Current.Resources["LeafUITipCodeUnknown"] as string);
+                Finish(AppResourceHelper.GetString("LeafUITipCode" + exitCode)
+                    ?? AppResourceHelper.GetString("LeafUITipCodeUnknown"));
             });
         }
 
@@ -314,9 +312,9 @@ namespace AutumnBox.GUI.ViewModels
             {
                 throw new InvalidOperationException("Leaf UI is not ready!");
             }
-            View.Dispatcher.Invoke(() =>
+            Dispatcher.UIThread.Invoke(() =>
             {
-                View.Show();
+                View.Show(App.Current.MainWindow);
             });
             CurrentState = State.Running;
         }
@@ -324,7 +322,7 @@ namespace AutumnBox.GUI.ViewModels
         public void Shutdown()
         {
             CurrentState = State.Shutdown;
-            View.Dispatcher.Invoke(() =>
+            Dispatcher.UIThread.Invoke(() =>
             {
                 View.Close();
             });
@@ -355,7 +353,7 @@ namespace AutumnBox.GUI.ViewModels
             }
 
             Task<object> task = null;
-            App.Current.Dispatcher.Invoke(() =>
+            Dispatcher.UIThread.Invoke(() =>
             {
                 var view = new LeafUIMessageView(message);
                 task = subWindowDialogManager.ShowDialog(Token, new LeafUIMessageView(message));
@@ -371,7 +369,7 @@ namespace AutumnBox.GUI.ViewModels
             }
 
             Task<object> task = null;
-            App.Current.Dispatcher.Invoke(() =>
+            Dispatcher.UIThread.Invoke(() =>
             {
                 var view = new LeafUIChoiceView(message, btnYes, btnNo, btnCancel);
                 task = subWindowDialogManager.ShowDialog(Token, view);
@@ -387,7 +385,7 @@ namespace AutumnBox.GUI.ViewModels
                 throw new ArgumentNullException(nameof(options));
             }
             Task<object> task = null;
-            App.Current.Dispatcher.Invoke(() =>
+            Dispatcher.UIThread.Invoke(() =>
             {
                 var view = new LeafUISingleSelectView(hint, options);
                 task = subWindowDialogManager.ShowDialog(Token, view);
@@ -408,7 +406,7 @@ namespace AutumnBox.GUI.ViewModels
                 throw new ArgumentNullException(nameof(act));
             }
 
-            App.Current.Dispatcher.Invoke(() =>
+            Dispatcher.UIThread.Invoke(() =>
             {
                 act();
             });
@@ -416,23 +414,20 @@ namespace AutumnBox.GUI.ViewModels
 
         public Task<object> ShowLeafDialog(ILeafDialog dialog)
         {
-            var hDialog = Dialog.Show(dialog.ViewContent, Token);
-            return Task.Run(() =>
+            var tcs = new TaskCompletionSource<object>();
+            Dispatcher.UIThread.Post(() =>
             {
-                object result = null;
-                bool closed = false;
+                var owner = WindowTokenRegistry.Get(Token) ?? App.Current.MainWindow;
+                var window = new DialogWindow(dialog.ViewContent);
                 dialog.RequestedClose += (s, e) =>
                 {
-                    closed = true;
-                    App.Current.Dispatcher.Invoke(() => { hDialog.Close(); });
-                    result = e.Result;
+                    tcs.TrySetResult(e.Result);
+                    window.Close();
                 };
-                while (!closed)
-                {
-                    Thread.Sleep(10);
-                }
-                return result;
+                window.Closed += (s, e) => tcs.TrySetResult(null);
+                window.Show(owner);
             });
+            return tcs.Task;
         }
 
         public bool DoYN(string message, string btnYes = null, string btnNo = null)
@@ -443,7 +438,7 @@ namespace AutumnBox.GUI.ViewModels
             }
 
             Task<object> task = null;
-            App.Current.Dispatcher.Invoke(() =>
+            Dispatcher.UIThread.Invoke(() =>
             {
                 var view = new LeafUIYNView(message, btnYes, btnNo);
                 task = subWindowDialogManager.ShowDialog(Token, view);
@@ -455,7 +450,7 @@ namespace AutumnBox.GUI.ViewModels
         public string InputString(string hint = null, string _default = null)
         {
             Task<object> task = null;
-            App.Current.Dispatcher.Invoke(() =>
+            Dispatcher.UIThread.Invoke(() =>
             {
                 var view = new LeafUIInputView(hint, _default);
                 task = subWindowDialogManager.ShowDialog(Token, view);
@@ -470,9 +465,9 @@ namespace AutumnBox.GUI.ViewModels
             {
                 throw new InvalidOperationException("Leaf UI is not ready!");
             }
-            View.Dispatcher.Invoke(() =>
+            Dispatcher.UIThread.Invoke(() =>
             {
-                View.Show();
+                View.Show(App.Current.MainWindow);
             });
             CurrentState = State.Running;
         }

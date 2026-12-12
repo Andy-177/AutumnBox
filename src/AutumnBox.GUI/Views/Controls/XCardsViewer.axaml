@@ -1,0 +1,26 @@
+<UserControl x:Class="AutumnBox.GUI.Views.Controls.XCardsViewer"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewmodel="clr-namespace:AutumnBox.GUI.ViewModels"
+             Width="300">
+    <UserControl.DataContext>
+        <viewmodel:VMLeafCards/>
+    </UserControl.DataContext>
+
+    <ItemsControl ItemsSource="{Binding Views}">
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <StackPanel Orientation="Vertical"/>
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+
+        <ItemsControl.ItemTemplate>
+            <DataTemplate>
+                <Border CornerRadius="8" Padding="15" Margin="8" BoxShadow="0 0 8 0 #33000000" Background="{DynamicResource ThirdlyRegionBrush}">
+                    <ContentControl Content="{Binding View}"/>
+                </Border>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+</UserControl>

@@ -43,6 +43,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)CoreLib.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FilePickerHelper.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Extensions\Fastboot\EFlashBoot.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Extensions\Fastboot\EFlashRecovery.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Extensions\Fastboot\EOemLock.cs" />
@@ -73,15 +74,12 @@
     <Compile Include="$(MSBuildThisFileDirectory)Extensions\Poweron\EShizukuActivator.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Extensions\Poweron\EStopAppMaxWellActivator.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Extensions\Poweron\EUnlockSystemParation.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)View\ScreenRecorderWindow.xaml.cs">
-      <DependentUpon>ScreenRecorderWindow.xaml</DependentUpon>
+    <Compile Include="$(MSBuildThisFileDirectory)View\ScreenRecorderWindow.axaml.cs">
+      <DependentUpon>ScreenRecorderWindow.axaml</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Page Include="$(MSBuildThisFileDirectory)View\ScreenRecorderWindow.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
+    <AvaloniaXaml Include="$(MSBuildThisFileDirectory)View\ScreenRecorderWindow.axaml" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)Resources\dpmpro.file" />

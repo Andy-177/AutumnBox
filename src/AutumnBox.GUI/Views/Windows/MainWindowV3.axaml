@@ -1,0 +1,49 @@
+<custom:NiceWindow
+    xmlns:custom="clr-namespace:AutumnBox.GUI.Views.Custom"
+    x:Class="AutumnBox.GUI.Views.Windows.MainWindowV3"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:AutumnBox.GUI.Views.Controls"
+    xmlns:viewmodel="clr-namespace:AutumnBox.GUI.ViewModels"
+    HostToken="mainv3"
+    Background="{DynamicResource RegionBrush}"
+    FontFamily="{DynamicResource AutumnBox.Font}"
+    WindowStartupLocation="CenterScreen"
+        Title="{DynamicResource App.NameWithVersion}" MinHeight="625" MinWidth="940" Height="625" Width="940">
+    <Window.KeyBindings>
+        <KeyBinding Gesture="Ctrl+F1" Command="{Binding OpenGoUrl}" CommandParameter="{DynamicResource AGoHelp}" />
+        <KeyBinding Gesture="Shift+C" Command="{Binding Path=DataContext.OpenShell,ElementName=Menu}" CommandParameter="cmd.exe"/>
+        <KeyBinding Gesture="Shift+V" Command="{Binding Path=DataContext.OpenShell,ElementName=Menu}" CommandParameter="powershell.exe"/>
+        <KeyBinding Gesture="Shift+G" Command="{Binding OpenGoUrl}" CommandParameter="{DynamicResource AGoDownloadExtensions}" />
+        <KeyBinding Gesture="Shift+O" Command="{Binding Path=DataContext.OpenExtFloder,ElementName=Menu}" />
+        <KeyBinding Gesture="Ctrl+F5" Command="{Binding Path=DataContext.RefreshHomeContent,ElementName=Menu}" />
+        <KeyBinding Gesture="Shift+D" Command="{Binding ShowWindowDialog}" CommandParameter="Log"/>
+        <KeyBinding Gesture="Shift+R" Command="{Binding Path=DataContext.Restart,ElementName=Menu}" />
+    </Window.KeyBindings>
+
+    <Window.DataContext>
+        <viewmodel:VMMainWindowV3/>
+    </Window.DataContext>
+
+    <Grid  Background="{Binding WallpaperBrush}">
+
+        <DockPanel>
+            <controls:MainMenu x:Name="Menu" DockPanel.Dock="Top"/>
+            <ScrollViewer DockPanel.Dock="Left">
+                <Border Padding="0,0,0,22">
+                    <controls:XCardsViewer/>
+                </Border>
+            </ScrollViewer>
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                <controls:ExtensionsFinder Margin="0,0,0,60" DockPanel.Dock="Right"/>
+            </ScrollViewer>
+        </DockPanel>
+
+        <DockPanel VerticalAlignment="Bottom" Background="{DynamicResource RegionBrush}">
+            <Separator DockPanel.Dock="Top" Margin="0"/>
+            <controls:StatusBar  Height="22" DockPanel.Dock="Bottom"/>
+        </DockPanel>
+
+        <Separator VerticalAlignment="Top" Margin="0"/>
+    </Grid>
+</custom:NiceWindow>

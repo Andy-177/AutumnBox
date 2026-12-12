@@ -1,4 +1,5 @@
-﻿using AutumnBox.Basic;
+using AutumnBox.Basic;
+using System.Windows.Input;
 using AutumnBox.GUI.MVVM;
 using AutumnBox.GUI.Services;
 using AutumnBox.GUI.Util;
@@ -7,7 +8,7 @@ using AutumnBox.OpenFramework;
 using AutumnBox.OpenFramework.Management.ExtTask;
 using System;
 using System.Diagnostics;
-using System.Windows.Input;
+using Avalonia.Input;
 
 namespace AutumnBox.GUI.ViewModels
 {

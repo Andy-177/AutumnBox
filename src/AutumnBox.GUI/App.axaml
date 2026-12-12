@@ -1,0 +1,29 @@
+﻿<Application x:Class="AutumnBox.GUI.App"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fluent="using:Avalonia.Themes.Fluent">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+
+                <!--基础语言-->
+                <ResourceInclude Source="avares://AutumnBox.GUI/Resources/Languages/zh-CN.axaml"/>
+
+                <!--可变更语言-->
+                <ResourceInclude Source="avares://AutumnBox.GUI/Resources/Languages/en-US.axaml"/>
+
+                <!--基础主题-->
+                <ResourceInclude Source="avares://AutumnBox.GUI/Resources/Themes/ThemeLight.axaml"/>
+
+                <ResourceInclude Source="avares://AutumnBox.GUI/Resources/Converters.axaml"/>
+
+                <ResourceInclude Source="avares://AutumnBox.GUI/Resources/URLs.axaml"/>
+
+                <ResourceInclude Source="avares://AutumnBox.GUI/Resources/CommonResources.axaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+    <Application.Styles>
+        <fluent:FluentTheme/>
+    </Application.Styles>
+</Application>

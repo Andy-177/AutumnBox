@@ -1,4 +1,4 @@
-﻿using AutumnBox.Leafx.Container;
+using AutumnBox.Leafx.Container;
 using AutumnBox.Leafx.ObjectManagement;
 using System;
 using System.Collections.Generic;
@@ -6,7 +6,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows;
+using Avalonia.Controls;
 
 namespace AutumnBox.GUI.MVVM
 {
@@ -37,7 +37,7 @@ namespace AutumnBox.GUI.MVVM
         /// <returns></returns>
         public bool IsDesignMode()
         {
-            return DesignerProperties.GetIsInDesignMode(new DependencyObject());
+            return Design.IsDesignMode;
         }
     }
 }

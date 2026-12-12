@@ -1,0 +1,22 @@
+<custom:NiceWindow
+    xmlns:custom="clr-namespace:AutumnBox.GUI.Views.Custom"
+    x:Class="AutumnBox.GUI.Views.Windows.AboutWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:panel="clr-namespace:AutumnBox.GUI.Views.Controls"
+    mc:Ignorable="d"
+    ShowInTaskbar="False"
+   CanResize="False"
+    WindowStartupLocation="CenterOwner"
+      Background="{DynamicResource RegionBrush}"
+    FontFamily="{DynamicResource AutumnBox.Font}"
+    Width="510"
+    Height="300"
+        Title="{DynamicResource App.NameWithVersion}" >
+    <!--<DockPanel >-->
+        <panel:PanelAbout/>
+        <!--<panel:PanelUpdateLogs DockPanel.Dock="Right"/>-->
+    <!--</DockPanel>-->
+</custom:NiceWindow>

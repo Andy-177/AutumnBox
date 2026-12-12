@@ -1,8 +1,3 @@
-﻿/*************************************************
-** auth： zsh2401@163.com
-** date:  2018/8/15 15:47:35 (UTC +8:00)
-** desc： ...
-*************************************************/
 using System;
 using System.Windows.Input;
 
@@ -10,17 +5,19 @@ namespace AutumnBox.GUI.MVVM
 {
     class MVVMCommand : ICommand
     {
+        private EventHandler? _canExecuteChanged;
+
         public event EventHandler CanExecuteChanged
         {
-            add
-            {
-                CommandManager.RequerySuggested += value;
-            }
-            remove
-            {
-                CommandManager.RequerySuggested -= value;
-            }
+            add => _canExecuteChanged += value;
+            remove => _canExecuteChanged -= value;
         }
+
+        public void RaiseCanExecuteChanged()
+        {
+            _canExecuteChanged?.Invoke(this, EventArgs.Empty);
+        }
+
         private readonly Action<object> impl;
         private readonly Func<object, bool> canExecute;
         public MVVMCommand(Action<object> impl) : this(impl, null)

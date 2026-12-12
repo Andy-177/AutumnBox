@@ -9,7 +9,6 @@ using AutumnBox.Leafx.Enhancement.ClassTextKit;
 using AutumnBox.OpenFramework.Extension;
 using AutumnBox.OpenFramework.Extension.Leaf;
 using AutumnBox.OpenFramework.Open.LKit;
-using Microsoft.Win32;
 
 namespace AutumnBox.CoreModules.Extensions.Fastboot
 {
@@ -33,26 +32,24 @@ namespace AutumnBox.CoreModules.Extensions.Fastboot
                     executor.OutputReceived += (s, e) => ui.WriteLineToDetails(e.Text);
                     var text = ClassTextReaderCache.Acquire<EFlashRecovery>();
                     ui.Show();
-                    OpenFileDialog fileDialog = new OpenFileDialog();
-                    fileDialog.Reset();
-                    fileDialog.Title = text["Title"];
-                    fileDialog.Filter = text["Filter"];
-                    fileDialog.Multiselect = false;
-                    if (fileDialog.ShowDialog() == true)
+                    var files = FilePickerHelper.PickFiles(text["Title"], false,
+                        ("Image file", new[] { "*.img" }), ("Any file", new[] { "*.*" }));
+                    if (files.Count > 0)
                     {
+                        string fileName = files[0];
                         string flashCommand;
                         string bootCommand;
                         bool? slot = device.GetSlot();
                         if (slot.HasValue)
                         {
                             string slotString = slot.Value ? "a" : "b";
-                            flashCommand = $"flash recovery_{slotString} \"{fileDialog.FileName}\"";
-                            bootCommand = $"boot_{slotString} \"{fileDialog.FileName}\"";
+                            flashCommand = $"flash recovery_{slotString} \"{fileName}\"";
+                            bootCommand = $"boot_{slotString} \"{fileName}\"";
                         }
                         else
                         {
-                            flashCommand = $"flash recovery \"{fileDialog.FileName}\"";
-                            bootCommand = $"boot \"{fileDialog.FileName}\"";
+                            flashCommand = $"flash recovery \"{fileName}\"";
+                            bootCommand = $"boot \"{fileName}\"";
                         }
                         executor.Fastboot(device, flashCommand);
                         var result = executor.Fastboot(device, bootCommand);

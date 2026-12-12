@@ -1,4 +1,4 @@
-﻿/*************************************************
+/*************************************************
 ** auth： zsh2401@163.com
 ** date:  2018/8/17 16:17:24 (UTC +8:00)
 ** desc： ...
@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Security.Principal;
-using System.Windows;
+using Avalonia.Controls;
 
 namespace AutumnBox.GUI.Util
 {
@@ -55,8 +55,8 @@ namespace AutumnBox.GUI.Util
         /// <param name="asAdmin"></param>
         public static void Restart(bool asAdmin)
         {
-            Process.Start(Application.ResourceAssembly.Location,"--wait");
-            App.Current.Dispatcher.Invoke(() =>
+            Process.Start(System.Reflection.Assembly.GetExecutingAssembly().Location,"--wait");
+            Avalonia.Threading.Dispatcher.UIThread.Invoke(() =>
             {
                 App.Current.Shutdown(0);
             });

@@ -1,10 +1,13 @@
-﻿/*************************************************
+/*************************************************
 ** auth： zsh2401@163.com
 ** date:  2018/8/15 16:21:56 (UTC +8:00)
 ** desc： ...
 *************************************************/
 
 using AutumnBox.GUI.Services;
+using AutumnBox.GUI.Util;
+using AutumnBox.GUI.Util;
+using System.Windows.Input;
 using AutumnBox.Leafx.Container;
 using AutumnBox.Leafx.ObjectManagement;
 using AutumnBox.Logging;
@@ -12,7 +15,7 @@ using System;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using System.Windows.Input;
+using Avalonia.Input;
 
 namespace AutumnBox.GUI.MVVM
 {
@@ -100,7 +103,7 @@ namespace AutumnBox.GUI.MVVM
         {
             if (RaisePropertyChangedOnUIThread)
             {
-                App.Current.Dispatcher.Invoke(() =>
+                Avalonia.Threading.Dispatcher.UIThread.Invoke(() =>
                 {
                     base.RaisePropertyChanged(propertyName);
                 });
@@ -126,7 +129,7 @@ namespace AutumnBox.GUI.MVVM
         }
         private static void _OpenGoUrl(object para)
         {
-            var goPre = App.Current.Resources["UrlGoPrefix"] as string;
+            var goPre = AppResourceHelper.GetString("UrlGoPrefix");
             try
             {
                 _OpenUrl(goPre + para);

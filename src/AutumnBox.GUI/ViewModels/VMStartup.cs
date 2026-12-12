@@ -1,4 +1,4 @@
-﻿using AutumnBox.GUI.MVVM;
+using AutumnBox.GUI.MVVM;
 using AutumnBox.GUI.Services;
 using AutumnBox.GUI.Util.Loader;
 using AutumnBox.Leafx.Container;
@@ -6,7 +6,7 @@ using AutumnBox.Leafx.ObjectManagement;
 using System;
 using System.Reflection;
 using System.Security.Cryptography.X509Certificates;
-using System.Windows;
+using Avalonia.Controls;
 
 namespace AutumnBox.GUI.ViewModels
 {

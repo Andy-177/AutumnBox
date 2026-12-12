@@ -1,4 +1,4 @@
-﻿/*
+/*
 
 * ==============================================================================
 *
@@ -15,7 +15,8 @@
 */
 using AutumnBox.GUI.ViewModels;
 using AutumnBox.Leafx.Container.Support;
-using System.Windows.Media;
+using Avalonia.Media;
+using Avalonia.Threading;
 
 namespace AutumnBox.GUI.Services.Impl
 {
@@ -24,7 +25,7 @@ namespace AutumnBox.GUI.Services.Impl
     {
         public void Reset()
         {
-            App.Current.Dispatcher.Invoke(() =>
+            Dispatcher.UIThread.Invoke(() =>
             {
                 if (App.Current.MainWindow.DataContext is VMMainWindowV3 vm)
                 {
@@ -35,7 +36,7 @@ namespace AutumnBox.GUI.Services.Impl
 
         public void SetBrush(Brush brush)
         {
-            App.Current.Dispatcher.Invoke(() =>
+            Dispatcher.UIThread.Invoke(() =>
             {
                 if (App.Current.MainWindow.DataContext is VMMainWindowV3 vm)
                 {

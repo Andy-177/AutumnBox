@@ -15,7 +15,7 @@
 */
 using System.Linq;
 using System.Collections.Generic;
-using System.Windows;
+using Avalonia.Controls;
 using System;
 
 namespace AutumnBox.GUI.Resources.Languages
@@ -30,9 +30,9 @@ namespace AutumnBox.GUI.Resources.Languages
         static Lang()
         {
             Langs = new List<(string, string, string)>() {
-                ( "简体中文","zh-CN","pack://application:,,,/AutumnBox.GUI;component/Resources/Languages/zh-CN.xaml"),
-                ("English","en-US","pack://application:,,,/AutumnBox.GUI;component/Resources/Languages/en-US.xaml"),
-                ("繁體中文","en-US","pack://application:,,,/AutumnBox.GUI;component/Resources/Languages/zh-TW.xaml")
+                ( "简体中文","zh-CN","avares://AutumnBox.GUI/Resources/Languages/zh-CN.axaml"),
+                ("English","en-US","avares://AutumnBox.GUI/Resources/Languages/en-US.axaml"),
+                ("繁體中文","en-US","avares://AutumnBox.GUI/Resources/Languages/zh-TW.axaml")
             };
         }
 
@@ -40,7 +40,7 @@ namespace AutumnBox.GUI.Resources.Languages
         {
             IEnumerable<ResourceDictionary> langResourceDictionaries =
                 from langInfo in Langs
-                select new ResourceDictionary() { Source = new System.Uri(langInfo.Item3) };
+                select (ResourceDictionary)Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(new System.Uri(langInfo.Item3), null);
 
             var baseLang = langResourceDictionaries.FirstOrDefault();
             bool allOk = true;

@@ -1,4 +1,4 @@
-﻿/*************************************************
+/*************************************************
 ** auth： zsh2401@163.com
 ** date:  2018/8/2 2:46:15 (UTC +8:00)
 ** desc： ...
@@ -70,12 +70,12 @@ namespace AutumnBox.GUI.Services.Impl
 
         public void ShowMessage(string title, string msg)
         {
-            new MessageWindow()
+            var window = new MessageWindow()
             {
-                Owner = App.Current.MainWindow,
                 MsgTitle = title,
                 Message = msg,
-            }.ShowDialog();
+            };
+            ModalDialogHelper.ShowModal(window, App.Current.MainWindow);
         }
 
         public string GetCurrentLanguageCode()
@@ -90,7 +90,7 @@ namespace AutumnBox.GUI.Services.Impl
 
         public object GetResouce(string key)
         {
-            return App.Current.Resources[key];
+            return AppResourceHelper.Get(key);
         }
 
 
@@ -106,20 +106,19 @@ namespace AutumnBox.GUI.Services.Impl
 
         public void RunOnUIThread(Action act)
         {
-            App.Current.Dispatcher.Invoke(act);
+            Avalonia.Threading.Dispatcher.UIThread.Invoke(act);
         }
 
         public int DoChoice(string msg, string btnLeft = null, string btnRight = null, string btnCancel = null)
         {
             var window = new ChoiceWindow()
             {
-                Owner = App.Current.MainWindow,
                 Message = msg
             };
             window.BtnLeft = btnLeft ?? window.BtnLeft;
             window.BtnCancel = btnCancel ?? window.BtnCancel;
             window.BtnRight = btnRight ?? window.BtnRight;
-            window.ShowDialog();
+            ModalDialogHelper.ShowModal(window, App.Current.MainWindow);
             return window.ClickedBtn;
         }
 
@@ -164,7 +163,10 @@ namespace AutumnBox.GUI.Services.Impl
         {
             add
             {
-                App.Current.Exit += (s, e) => value(s, new EventArgs());
+                if (App.Current.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop)
+                {
+                    desktop.Exit += (s, e) => value(s, new EventArgs());
+                }
             }
             remove
             {
@@ -175,11 +177,8 @@ namespace AutumnBox.GUI.Services.Impl
         public void ShowLoadingUI()
         {
             if (loadingWindow != null) return;
-            loadingWindow = new LoadingWindow()
-            {
-                Owner = App.Current.MainWindow
-            };
-            loadingWindow.ShowDialog();
+            loadingWindow = new LoadingWindow();
+            _ = loadingWindow.ShowDialog(App.Current.MainWindow);
         }
         public void CloseLoadingUI()
         {
@@ -208,19 +207,18 @@ namespace AutumnBox.GUI.Services.Impl
         {
             var window = new YNWindow()
             {
-                Owner = App.Current.MainWindow,
                 BtnYES = btnYes ?? "OpenFxBtnYes",
                 BtnNO = btnNo ?? "OpenFxBtnNo",
                 Message = message,
             };
-            window.ShowDialog();
-            return window.DialogResult == true;
+            var dialogResult = ModalDialogHelper.ShowModal<bool>(window, App.Current.MainWindow);
+            return dialogResult == true;
         }
 
         public bool InputNumber(string hint, int min, int max, out int result)
         {
             int tmp = 0;
-            string _hint = App.Current.Resources[hint] as string ?? hint;
+            string _hint = AppResourceHelper.GetString(hint) ?? hint;
             _hint += $"({min}~{max})";
             var window = new InputWindow(_hint);
             window.InputCheck = (str) =>
@@ -234,9 +232,9 @@ namespace AutumnBox.GUI.Services.Impl
                     return false;
                 }
             };
-            window.ShowDialog();
+            var dialogResult = ModalDialogHelper.ShowModal<bool>(window, App.Current.MainWindow);
             result = tmp;
-            return window.DialogResult == true;
+            return dialogResult == true;
         }
 
         public bool InputString(string hint, out string result)
@@ -248,9 +246,9 @@ namespace AutumnBox.GUI.Services.Impl
                 tmp = str;
                 return true;
             };
-            window.ShowDialog();
+            var dialogResult = ModalDialogHelper.ShowModal<bool>(window, App.Current.MainWindow);
             result = tmp;
-            return window.DialogResult == true;
+            return dialogResult == true;
         }
 
         public void SetResource(string key, object value)
@@ -278,12 +276,9 @@ namespace AutumnBox.GUI.Services.Impl
 
         public ILeafUI NewLeafUI()
         {
-            return App.Current.Dispatcher.Invoke(() =>
+            return Avalonia.Threading.Dispatcher.UIThread.Invoke(() =>
             {
-                return new LeafWindow()
-                {
-                    Owner = App.Current.MainWindow,
-                }.DataContext as ILeafUI;
+                return new LeafWindow().DataContext as ILeafUI;
             });
         }
 

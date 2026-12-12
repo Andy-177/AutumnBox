@@ -13,7 +13,9 @@ using AutumnBox.OpenFramework.Extension;
 using AutumnBox.OpenFramework.Extension.Leaf;
 using AutumnBox.OpenFramework.Open;
 using AutumnBox.OpenFramework.Open.LKit;
-using HandyControl.Controls;
+using Avalonia.Controls;
+using Avalonia.Media.Imaging;
+using System.IO;
 
 namespace AutumnBox.CoreModules.Extensions
 {
@@ -69,8 +71,19 @@ namespace AutumnBox.CoreModules.Extensions
             {
                 //获取秋之盒主窗口
                 var window = (Window)app.GetMainWindow();
-                //构建一个HandyControl的图片浏览器
-                var imgWindow = new ImageBrowser(pngFile);
+                //构建图片浏览器窗口(Avalonia 原生窗口 + Image 控件)
+                Bitmap bitmap;
+                using (var stream = File.OpenRead(pngFile))
+                {
+                    bitmap = new Bitmap(stream);
+                }
+                var imgWindow = new Window
+                {
+                    Title = Path.GetFileName(pngFile),
+                    Content = new Image { Source = bitmap },
+                    SizeToContent = SizeToContent.WidthAndHeight,
+                    WindowStartupLocation = WindowStartupLocation.CenterScreen
+                };
                 //当主窗口关闭时,关闭图片浏览器窗口
                 //不使用Window.Owner是为了避免图片窗始终在秋之盒主窗体上层
                 window.Closing += (s, e) =>

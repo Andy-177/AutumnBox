@@ -6,17 +6,19 @@
 using AutumnBox.GUI.Views.Windows;
 using AutumnBox.Leafx.Container;
 using AutumnBox.Logging;
+using Avalonia.Threading;
 using System;
 using System.Linq;
-using System.Windows;
-using System.Windows.Threading;
 
 namespace AutumnBox.GUI.Util
 {
     static class FatalHandler
     {
         private readonly static string[] blockListForExceptionSource = {
-            "PresentationCore"
+            "PresentationCore",
+            "Avalonia.Base",
+            "Avalonia.Controls",
+            "Avalonia.Markup.Xaml"
         };
         private static bool blocked = false;
         public static void Current_DispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
@@ -27,7 +29,7 @@ namespace AutumnBox.GUI.Util
             string src = e.Exception.Source;
             if (blockListForExceptionSource.Contains(src))
             {
-                logger.Warn("PresentationCore Error", e.Exception);
+                logger.Warn("UI framework internal error", e.Exception);
                 return;
             }
             string n = Environment.NewLine;
@@ -52,21 +54,19 @@ namespace AutumnBox.GUI.Util
                 case "zh-TW":
                 case "zh-SG":
                 case "zh-HK":
-                    MessageBox.Show(
-                            $"一个未知的错误的发生了,将logs文件夹压缩并发送给开发者以解决问题{Environment.NewLine}" +
-                            $"出问题不发logs,开发者永远不可能解决你遇到的问题{Environment.NewLine}" +
-                             $"邮件/QQ: zsh2401@163.com{Environment.NewLine}",
-                            "AutumnBox 错误",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Error);
+                    UserMessageBox.Show(null,
+                            $"发生未知的严重错误,请将logs文件夹压缩后发送给开发者鸵{Environment.NewLine}" +
+                            $"如果没有logs,请与开发者联系{Environment.NewLine}" +
+                             $"邮箱/QQ: zsh2401@163.com{Environment.NewLine}",
+                            "AutumnBox 提示",
+                        UserMessageBoxButtons.OK);
                     break;
                 default:
-                    MessageBox.Show(
+                    UserMessageBox.Show(null,
                          $"AutumnBox was failed on running{Environment.NewLine}" +
                         $"Please compress the logs folder and send it to zsh2401@163.com",
                         "Unknow Exception",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
+                    UserMessageBoxButtons.OK);
                     break;
             }
         }

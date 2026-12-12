@@ -1,6 +1,6 @@
-﻿using AutumnBox.Leafx.Container.Support;
-using HandyControl.Controls;
-using System.Threading;
+﻿using AutumnBox.GUI.Views.Custom;
+using AutumnBox.Leafx.Container.Support;
+using Avalonia.Threading;
 using System.Threading.Tasks;
 
 namespace AutumnBox.GUI.Services.Impl
@@ -8,27 +8,23 @@ namespace AutumnBox.GUI.Services.Impl
     [Component(Type = typeof(ISubWindowDialogManager))]
     class SubWindowDialogManagerImpl : ISubWindowDialogManager
     {
-        private const int STATE_CHECK_INTERVAL = 200;
         public Task<object> ShowDialog(string token, ISubWindowDialog dialog)
         {
-            var hDialog = App.Current.Dispatcher.Invoke(() =>
+            var tcs = new TaskCompletionSource<object>();
+            Dispatcher.UIThread.Post(async () =>
             {
-                return Dialog.Show(dialog.View, token);
-            });
-            return Task.Run(() =>
-            {
+                var owner = WindowTokenRegistry.Get(token) ?? App.Current.MainWindow;
+                var window = new DialogWindow(dialog.View);
                 object result = null;
                 dialog.Finished += (s, e) =>
                 {
                     result = e.Value;
-                    App.Current.Dispatcher.Invoke(() => { hDialog.Close(); });
+                    window.Close();
                 };
-                while (!App.Current.Dispatcher.Invoke(() => hDialog.IsClosed))
-                {
-                    Thread.Sleep(STATE_CHECK_INTERVAL);
-                }
-                return result;
+                window.Closed += (s, e) => tcs.TrySetResult(result);
+                await window.ShowDialog(owner);
             });
+            return tcs.Task;
         }
     }
 }

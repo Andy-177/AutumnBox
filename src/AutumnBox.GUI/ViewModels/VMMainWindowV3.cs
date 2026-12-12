@@ -1,4 +1,4 @@
-﻿/*
+/*
 
 * ==============================================================================
 *
@@ -16,7 +16,7 @@
 using AutumnBox.GUI.MVVM;
 using AutumnBox.GUI.Services;
 using AutumnBox.Leafx.ObjectManagement;
-using System.Windows.Media;
+using Avalonia.Media;
 
 namespace AutumnBox.GUI.ViewModels
 {

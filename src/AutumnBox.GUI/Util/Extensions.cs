@@ -1,48 +1,52 @@
-﻿/*************************************************
+/*************************************************
 ** auth： zsh2401@163.com
 ** date:  2018/4/18 21:06:37 (UTC +8:00)
 ** desc： ...
 *************************************************/
 
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
+using System;
 using System.IO;
-using System.Windows.Controls;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 namespace AutumnBox.GUI.Util
 {
     public static class Extensions
     {
-        public static ImageSource ToExtensionIcon(this byte[] bytes)
+        private static Bitmap? defaultExtensionIcon;
+
+        public static Bitmap? ToExtensionIcon(this byte[] bytes)
         {
-            if (bytes == null)
+            if (bytes == null || bytes.Length == 0)
             {
-                return App.Current.Resources["DefaultExtensionIcon"] as ImageSource;
+                return DefaultExtensionIcon;
             }
-            else
+            try
             {
-                BitmapImage bmp = new BitmapImage();
-                bmp.BeginInit();
-                bmp.StreamSource = new MemoryStream(bytes);
-                bmp.EndInit();
-                bmp.Freeze();
-                return bmp;
+                return new Bitmap(new MemoryStream(bytes));
+            }
+            catch
+            {
+                return DefaultExtensionIcon;
             }
         }
-        public static void SuppressScriptErrors(this WebBrowser webBrowser, bool hide)
+
+        private static Bitmap? DefaultExtensionIcon
         {
-            webBrowser.Navigating += (s, e) =>
+            get
             {
-                var fiComWebBrowser = typeof(WebBrowser).GetField("_axIWebBrowser2", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
-                if (fiComWebBrowser == null)
-                    return;
-
-                object objComWebBrowser = fiComWebBrowser.GetValue(webBrowser);
-                if (objComWebBrowser == null)
-                    return;
-
-                objComWebBrowser.GetType().InvokeMember("Silent", System.Reflection.BindingFlags.SetProperty, null, objComWebBrowser, new object[] { hide });
-            };
+                if (defaultExtensionIcon == null)
+                {
+                    try
+                    {
+                        var uri = new Uri("avares://AutumnBox.GUI/Resources/Icons/Menu/icon.png");
+                        using var stream = AssetLoader.Open(uri);
+                        defaultExtensionIcon = new Bitmap(stream);
+                    }
+                    catch { }
+                }
+                return defaultExtensionIcon;
+            }
         }
     }
 }

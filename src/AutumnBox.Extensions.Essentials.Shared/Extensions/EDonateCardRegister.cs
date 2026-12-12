@@ -1,4 +1,4 @@
-﻿/*
+/*
 
 * ==============================================================================
 *
@@ -23,7 +23,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Controls;
+using Avalonia.Controls;
 
 namespace AutumnBox.Essentials.Extensions
 {
@@ -54,12 +54,12 @@ namespace AutumnBox.Essentials.Extensions
             private Button donateBtn;
             public void Create()
             {
-                StackPanel stackPanel = new StackPanel() { Orientation = Orientation.Vertical };
+                StackPanel stackPanel = new StackPanel() { Orientation = Avalonia.Layout.Orientation.Vertical };
                 donateDescription = new TextBlock()
                 {
-                    Margin = new System.Windows.Thickness(0,0,0,10),
-                    TextWrapping = System.Windows.TextWrapping.Wrap,
-                    TextAlignment = System.Windows.TextAlignment.Center
+                    Margin = new Avalonia.Thickness(0,0,0,10),
+                    TextWrapping = Avalonia.Media.TextWrapping.Wrap,
+                    TextAlignment = Avalonia.Media.TextAlignment.Center
                 };
                 donateBtn = new Button();
                 donateBtn.Click += (s, e) => showDonate();

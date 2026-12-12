@@ -1,0 +1,26 @@
+<UserControl x:Class="AutumnBox.GUI.Views.Controls.TabsViewer"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewmodel="clr-namespace:AutumnBox.GUI.ViewModels">
+    <UserControl.DataContext>
+        <viewmodel:VMMainTabs/>
+    </UserControl.DataContext>
+    <TabControl ItemsSource="{Binding Tabs}" Background="Transparent" DockPanel.Dock="Bottom">
+        <TabControl.ItemTemplate>
+            <DataTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock Text="{Binding Header}" VerticalAlignment="Center"/>
+                    <Button Content="×" Padding="4,0" MinWidth="0" MinHeight="0"
+                            Background="Transparent" BorderThickness="0"
+                            Click="CloseTabButton_Click" ToolTip.Tip="{Binding Header}"/>
+                </StackPanel>
+            </DataTemplate>
+        </TabControl.ItemTemplate>
+
+        <TabControl.ContentTemplate>
+            <DataTemplate>
+                <ContentControl Background="Transparent" Content="{Binding View}"/>
+            </DataTemplate>
+        </TabControl.ContentTemplate>
+    </TabControl>
+</UserControl>

@@ -43,16 +43,13 @@ namespace AutumnBox.CoreModules.Extensions
             using (ui)
             {
                 ui.Show();
-                Microsoft.Win32.OpenFileDialog fileDialog = new Microsoft.Win32.OpenFileDialog();
-                fileDialog.Reset();
-                fileDialog.Title = this.RxGetClassText("title");
-                fileDialog.Filter = this.RxGetClassText("filter");
-                fileDialog.Multiselect = true;
                 executor.OutputReceived += (s, e) => ui.WriteLineToDetails(e.Text);
                 ui.WriteLineToDetails(this.RxGetClassText("waiting"));
-                if (fileDialog.ShowDialog() != true) ui.EShutdown();
+                var pickedFiles = FilePickerHelper.PickFiles(this.RxGetClassText("title"), true,
+                    ("Android APK file", new[] { "*.apk" }));
+                if (pickedFiles.Count == 0) ui.EShutdown();
                 List<FileInfo> files = new List<FileInfo>();
-                foreach (string fileName in fileDialog.FileNames)
+                foreach (string fileName in pickedFiles)
                 {
                     files.Add(new FileInfo(fileName));
                 }

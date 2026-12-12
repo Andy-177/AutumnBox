@@ -1,17 +1,15 @@
-﻿using AutumnBox.Logging;
+﻿using Avalonia.Data.Converters;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Windows;
-using System.Windows.Data;
-using System.Linq;
+
 namespace AutumnBox.GUI.Util.UI.Converters
 {
-    [ValueConversion(typeof(object), typeof(Visibility), ParameterType = typeof(NullToVisibilityConverterParameter))]
+    /// <summary>
+    /// 将对象是否为 null 转换为 IsVisible 的 bool 值。
+    /// </summary>
     class NullToVisibilityConverter : IValueConverter
     {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
             if (parameter is NullToVisibilityConverterParameter.VisibleIf_IsNull)
             {
@@ -23,25 +21,26 @@ namespace AutumnBox.GUI.Util.UI.Converters
             }
         }
 
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
+            var isVisible = value is true;
             if (parameter == null || parameter is NullToVisibilityConverterParameter.VisibleIf_IsNotNull)
             {
-                return value == null ? Visibility.Collapsed : Visibility.Visible;
+                return isVisible;
             }
             else
             {
-                return value != null ? Visibility.Collapsed : Visibility.Visible;
+                return !isVisible;
             }
         }
 
-        private Visibility VisibleIf_IsNull(object v)
+        private bool VisibleIf_IsNull(object? v)
         {
-            return v == null ? Visibility.Visible : Visibility.Collapsed;
+            return v == null;
         }
-        private Visibility VisibleIf_IsNotNull(object v)
+        private bool VisibleIf_IsNotNull(object? v)
         {
-            return v != null ? Visibility.Visible : Visibility.Collapsed;
+            return v != null;
         }
     }
 }

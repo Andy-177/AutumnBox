@@ -1,4 +1,4 @@
-﻿using AutumnBox.Leafx.Container;
+using AutumnBox.Leafx.Container;
 using AutumnBox.Logging;
 using AutumnBox.OpenFramework.Extension;
 using AutumnBox.OpenFramework.Extension.Leaf;
@@ -8,7 +8,7 @@ using System.Net;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using System.Windows.Controls;
+using Avalonia.Controls;
 
 namespace AutumnBox.Essentials.Extensions
 {
@@ -58,9 +58,9 @@ namespace AutumnBox.Essentials.Extensions
                 grid.Children.Add(new TextBlock
                 {
                     Text = Content,
-                    Margin = new System.Windows.Thickness(10, 10, 10, 10),
+                    Margin = new Avalonia.Thickness(10, 10, 10, 10),
                 });
-                grid.MouseDown += (s, e) =>
+                grid.PointerPressed += (s, e) =>
                 {
                     try
                     {

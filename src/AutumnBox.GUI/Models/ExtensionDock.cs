@@ -1,4 +1,4 @@
-﻿/*************************************************
+/*************************************************
 ** auth： zsh2401@163.com
 ** date:  2018/9/19 11:52:25 (UTC +8:00)
 ** desc： ...
@@ -10,8 +10,8 @@ using AutumnBox.OpenFramework.Extension;
 using AutumnBox.OpenFramework.Extension.Leaf;
 using System;
 using System.Collections.Generic;
-using System.Windows;
-using System.Windows.Media;
+using Avalonia.Controls;
+using Avalonia.Media;
 using AutumnBox.GUI.Services;
 using AutumnBox.Leafx.ObjectManagement;
 using AutumnBox.OpenFramework.Management.ExtTask;
@@ -31,7 +31,7 @@ namespace AutumnBox.GUI.Models
             get
             {
                 string? desc = ExtensionInfo.Description();
-                desc = desc == String.Empty ?  App.Current.Resources["ExtensionsFinder.DefaultDescription"]?.ToString() : desc;
+                desc = desc == String.Empty ?  AppResourceHelper.GetString("ExtensionsFinder.DefaultDescription") : desc;
                 return $"{ExtensionInfo.Name()}{Environment.NewLine}v{ExtensionInfo.Version()}(BY {ExtensionInfo.Author()}){Environment.NewLine}{desc ?? "--"}";
             }
         }
@@ -39,7 +39,7 @@ namespace AutumnBox.GUI.Models
         public IExtensionInfo ExtensionInfo { get; }
 
 
-        public ImageSource Icon
+        public Avalonia.Media.Imaging.Bitmap? Icon
         {
             get
             {
@@ -50,7 +50,7 @@ namespace AutumnBox.GUI.Models
                 return iconCache;
             }
         }
-        private ImageSource? iconCache;
+        private Avalonia.Media.Imaging.Bitmap? iconCache;
 
         public Color RemarksColor
         {
@@ -127,20 +127,20 @@ namespace AutumnBox.GUI.Models
             var reqState = ExtensionInfo.RequiredDeviceState();
             List<string> statesString = new List<string>();
             if (reqState.HasFlag(DeviceState.Poweron))
-                statesString.Add(App.Current.Resources[$"Dash.State.Poweron"]?.ToString() ?? String.Empty);
+                statesString.Add(AppResourceHelper.GetString($"Dash.State.Poweron") ?? String.Empty);
             if (reqState.HasFlag(DeviceState.Recovery))
-                statesString.Add(App.Current.Resources[$"Dash.State.Recovery"]?.ToString() ?? String.Empty);
+                statesString.Add(AppResourceHelper.GetString($"Dash.State.Recovery") ?? String.Empty);
             if (reqState.HasFlag(DeviceState.Fastboot))
-                statesString.Add(App.Current.Resources[$"Dash.State.Fastboot"]?.ToString() ?? String.Empty);
+                statesString.Add(AppResourceHelper.GetString($"Dash.State.Fastboot") ?? String.Empty);
             if (reqState.HasFlag(DeviceState.Sideload))
-                statesString.Add(App.Current.Resources[$"Dash.State.Sideload"]?.ToString() ?? String.Empty);
+                statesString.Add(AppResourceHelper.GetString($"Dash.State.Sideload") ?? String.Empty);
             if (reqState.HasFlag(DeviceState.Unauthorized))
-                statesString.Add(App.Current.Resources[$"Dash.State.Unauthorized"]?.ToString() ?? String.Empty);
+                statesString.Add(AppResourceHelper.GetString($"Dash.State.Unauthorized") ?? String.Empty);
             if (reqState.HasFlag(DeviceState.Offline))
-                statesString.Add(App.Current.Resources[$"Dash.State.Offline"]?.ToString() ?? String.Empty);
+                statesString.Add(AppResourceHelper.GetString($"Dash.State.Offline") ?? String.Empty);
             if (reqState.HasFlag(DeviceState.Unknown))
-                statesString.Add(App.Current.Resources[$"Dash.State.Unknown"]?.ToString() ?? String.Empty);
-            string fmt = App.Current.Resources[$"StateNotRightTipFmt"]?.ToString() ?? String.Empty;
+                statesString.Add(AppResourceHelper.GetString($"Dash.State.Unknown") ?? String.Empty);
+            string fmt = AppResourceHelper.GetString($"StateNotRightTipFmt") ?? String.Empty;
             return string.Format(fmt, string.Join(",", statesString.ToArray()));
         }
     }

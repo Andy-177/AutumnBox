@@ -1,7 +1,8 @@
-﻿using AutumnBox.GUI.Views.Windows;
+﻿using AutumnBox.GUI.Util;
+using AutumnBox.GUI.Views.Windows;
 using AutumnBox.Leafx.Container.Support;
+using Avalonia.Controls;
 using System;
-using System.Windows;
 
 namespace AutumnBox.GUI.Services.Impl
 {
@@ -23,11 +24,7 @@ namespace AutumnBox.GUI.Services.Impl
                 &&
                 Activator.CreateInstance(type, args) is Window win)
             {
-                if (type != typeof(LogEasyWindow) && type != typeof(LogWindow))
-                {
-                    win.Owner = App.Current.MainWindow;
-                }
-                else
+                if (type == typeof(LogEasyWindow) || type == typeof(LogWindow))
                 {
                     App.Current.MainWindow.Closed += (s, e) =>
                     {
@@ -48,12 +45,20 @@ namespace AutumnBox.GUI.Services.Impl
 
         public void Show(string windowName)
         {
-            CreateWindow(windowName).Show();
+            var win = CreateWindow(windowName);
+            if (win is LogWindow || win is LogEasyWindow)
+            {
+                win.Show();
+            }
+            else
+            {
+                win.Show(App.Current.MainWindow);
+            }
         }
 
         public void ShowDialog(string windowName)
         {
-            CreateWindow(windowName).ShowDialog();
+            ModalDialogHelper.ShowModal(CreateWindow(windowName), App.Current.MainWindow);
         }
     }
 }

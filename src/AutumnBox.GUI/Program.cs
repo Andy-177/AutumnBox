@@ -14,6 +14,7 @@
 * ==============================================================================
 */
 using AutumnBox.GUI.Services.Impl.OS;
+using Avalonia;
 using CommandLine;
 using CommandLine.Text;
 using System;
@@ -31,7 +32,7 @@ namespace AutumnBox.GUI
             var parser = new Parser(with => with.HelpWriter = null);
             var parserResult = parser.ParseArguments<Options>(args);
             parserResult
-              .WithParsed<Options>(options => Run(options))
+              .WithParsed<Options>(options => Run(options, args))
               .WithNotParsed(errs => DisplayHelp(parserResult));
         }
 
@@ -46,7 +47,7 @@ namespace AutumnBox.GUI
             }, e => e);
             Console.WriteLine(helpText);
         }
-        private static void Run(Options options)
+        private static void Run(Options options, string[] args)
         {
             CliOptions = options;
             if (options.Wait == false)
@@ -59,9 +60,10 @@ namespace AutumnBox.GUI
                     process.WaitForExit();
                 }
             }
-            var app = new App();
-            app.InitializeComponent();
-            app.Run();
+            AppBuilder.Configure<App>()
+                .UsePlatformDetect()
+                .LogToTrace()
+                .StartWithClassicDesktopLifetime(args);
         }
     }
     public sealed class Options

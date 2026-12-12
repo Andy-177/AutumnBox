@@ -39,7 +39,7 @@
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)Resources\Icons\ps.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="$(MSBuildThisFileDirectory)Resources\Icons\icon.ico" />
+    <AvaloniaResource Include="$(MSBuildThisFileDirectory)Resources\Icons\icon.ico" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)Resources\Icons\icon.ico" />

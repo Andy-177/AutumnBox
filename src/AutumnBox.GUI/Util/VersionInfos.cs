@@ -36,8 +36,8 @@ namespace AutumnBox.GUI.Util
         public static Version OS { get; }
         public static string OSString => OS.ToString();
 
-        public static Version HandyControl { get; }
-        public static string HandyControlString => HandyControl.ToString();
+        public static Version AvaloniaUI { get; }
+        public static string AvaloniaString => AvaloniaUI.ToString();
 
         public static Version SharpZipLib { get; }
         public static string SharpZipLibString => SharpZipLib.ToString();
@@ -64,7 +64,7 @@ namespace AutumnBox.GUI.Util
             OpenFx = AutumnBox.OpenFramework.BuildInfo.SDK_VERSION;
             Logging = typeof(Logging.SLogger).Assembly.GetName().Version;
 
-            HandyControl = typeof(HandyControl.Controls.AnimationPath).Assembly.GetName().Version;
+            AvaloniaUI = typeof(Avalonia.Application).Assembly.GetName().Version;
             SharpZipLib = typeof(ICSharpCode.SharpZipLib.SharpZipBaseException).Assembly.GetName().Version;
 
             DotNetFramework = Environment.Version;

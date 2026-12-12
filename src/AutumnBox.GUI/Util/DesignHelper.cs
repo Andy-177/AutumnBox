@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows;
+using Avalonia.Controls;
 
 namespace AutumnBox.GUI.Util
 {
@@ -16,7 +16,7 @@ namespace AutumnBox.GUI.Util
             {
                 if (_isDesignModeCache == null)
                 {
-                    _isDesignModeCache = System.ComponentModel.DesignerProperties.GetIsInDesignMode(new DependencyObject());
+                    _isDesignModeCache = Avalonia.Controls.Design.IsDesignMode;
                 }
                 return _isDesignModeCache == true;
             }

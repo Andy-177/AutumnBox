@@ -1,0 +1,22 @@
+<UserControl x:Class="AutumnBox.GUI.Views.SubWindowViews.LeafUIYNView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             FontFamily="{DynamicResource AutumnBox.Font}"
+             Background="{DynamicResource RegionBrush}"
+             mc:Ignorable="d" 
+             MaxWidth="300"
+             MaxHeight="250"
+               MinWidth="170" MinHeight="130"
+             >
+    <DockPanel >
+        <StackPanel DockPanel.Dock="Bottom" Margin="10" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="5">
+            <Button Click="BtnNo_Click" IsCancel="True" x:Name="BtnNo" MinWidth="70"  Content="{DynamicResource ChoiceWindowBtnNo}"/>
+            <Button Click="BtnYes_Click" IsDefault="True" x:Name="BtnYes" Content="{DynamicResource ChoiceWindowBtnYes}"/>
+        </StackPanel>
+        <TextBlock Padding="10" DockPanel.Dock="Top" TextWrapping="Wrap" x:Name="TBContent" />
+
+        
+    </DockPanel>
+</UserControl>

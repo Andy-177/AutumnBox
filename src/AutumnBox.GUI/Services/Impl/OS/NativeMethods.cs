@@ -18,19 +18,19 @@ namespace AutumnBox.GUI.Services.Impl.OS
 {
     internal static class NativeMethods
     {
-        /// ¸Ãº¯ÊıÉèÖÃÓÉ²»Í¬Ïß³Ì²úÉúµÄ´°¿ÚµÄÏÔÊ¾×´Ì¬
+        /// è¯¥å‡½æ•°è®¾ç½®ç”±ä¸åŒçº¿ç¨‹äº§ç”Ÿçš„çª—å£çš„æ˜¾ç¤ºçŠ¶æ€
         /// </summary>
-        /// <param name="hWnd">´°¿Ú¾ä±ú</param>
-        /// <param name="cmdShow">Ö¸¶¨´°¿ÚÈçºÎÏÔÊ¾¡£²é¿´ÔÊĞíÖµÁĞ±í£¬Çë²éÔÄShowWlndowº¯ÊıµÄËµÃ÷²¿·Ö</param>
-        /// <returns>Èç¹ûº¯ÊıÔ­À´¿É¼û£¬·µ»ØÖµÎª·ÇÁã£»Èç¹ûº¯ÊıÔ­À´±»Òş²Ø£¬·µ»ØÖµÎªÁã</returns>
+        /// <param name="hWnd">çª—å£å¥æŸ„</param>
+        /// <param name="cmdShow">æŒ‡å®šçª—å£å¦‚ä½•æ˜¾ç¤ºã€‚æŸ¥çœ‹å…è®¸å€¼åˆ—è¡¨ï¼Œè¯·æŸ¥é˜…ShowWlndowå‡½æ•°çš„è¯´æ˜éƒ¨åˆ†</param>
+        /// <returns>å¦‚æœå‡½æ•°åŸæ¥å¯è§ï¼Œè¿”å›å€¼ä¸ºéé›¶ï¼›å¦‚æœå‡½æ•°åŸæ¥è¢«éšè—ï¼Œè¿”å›å€¼ä¸ºé›¶</returns>
         [DllImport("User32.dll")]
         public static extern bool ShowWindowAsync(IntPtr hWnd, int cmdShow);
         /// <summary>
-        ///  ¸Ãº¯Êı½«´´½¨Ö¸¶¨´°¿ÚµÄÏß³ÌÉèÖÃµ½Ç°Ì¨£¬²¢ÇÒ¼¤»î¸Ã´°¿Ú¡£¼üÅÌÊäÈë×ªÏò¸Ã´°¿Ú£¬²¢ÎªÓÃ»§¸Ä¸÷ÖÖ¿ÉÊÓµÄ¼ÇºÅ¡£
-        ///  ÏµÍ³¸ø´´½¨Ç°Ì¨´°¿ÚµÄÏß³Ì·ÖÅäµÄÈ¨ÏŞÉÔ¸ßÓÚÆäËûÏß³Ì¡£ 
+        ///  è¯¥å‡½æ•°å°†åˆ›å»ºæŒ‡å®šçª—å£çš„çº¿ç¨‹è®¾ç½®åˆ°å‰å°ï¼Œå¹¶ä¸”æ¿€æ´»è¯¥çª—å£ã€‚é”®ç›˜è¾“å…¥è½¬å‘è¯¥çª—å£ï¼Œå¹¶ä¸ºç”¨æˆ·æ”¹å„ç§å¯è§†çš„è®°å·ã€‚
+        ///  ç³»ç»Ÿç»™åˆ›å»ºå‰å°çª—å£çš„çº¿ç¨‹åˆ†é…çš„æƒé™ç¨é«˜äºå…¶ä»–çº¿ç¨‹ã€‚ 
         /// </summary>
-        /// <param name="hWnd">½«±»¼¤»î²¢±»µ÷ÈëÇ°Ì¨µÄ´°¿Ú¾ä±ú</param>
-        /// <returns>Èç¹û´°¿ÚÉèÈëÁËÇ°Ì¨£¬·µ»ØÖµÎª·ÇÁã£»Èç¹û´°¿ÚÎ´±»ÉèÈëÇ°Ì¨£¬·µ»ØÖµÎªÁã</returns>
+        /// <param name="hWnd">å°†è¢«æ¿€æ´»å¹¶è¢«è°ƒå…¥å‰å°çš„çª—å£å¥æŸ„</param>
+        /// <returns>å¦‚æœçª—å£è®¾å…¥äº†å‰å°ï¼Œè¿”å›å€¼ä¸ºéé›¶ï¼›å¦‚æœçª—å£æœªè¢«è®¾å…¥å‰å°ï¼Œè¿”å›å€¼ä¸ºé›¶</returns>
         [DllImport("User32.dll")]
         public static extern bool SetForegroundWindow(IntPtr hWnd);
 
@@ -43,6 +43,15 @@ namespace AutumnBox.GUI.Services.Impl.OS
 
         [DllImport("user32.dll")]
         public static extern bool SetWindowPos(IntPtr hwnd, IntPtr hwndInsertAfter, int x, int y, int width, int height, uint flags);
+
+        [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")]
+        public static extern IntPtr SetWindowLongPtr(IntPtr hwnd, int index, IntPtr newLongPtr);
+
+        [DllImport("user32.dll")]
+        public static extern IntPtr CallWindowProc(IntPtr prevWndFunc, IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam);
+
+        [DllImport("user32.dll")]
+        public static extern IntPtr DefWindowProc(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam);
         #endregion
     }
 }

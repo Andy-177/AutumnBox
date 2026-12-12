@@ -2,9 +2,9 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
-    <UseWPF>true</UseWPF>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
     <StartupObject>AutumnBox.GUI.Program</StartupObject>
     <AssemblyName>AutumnBox.GUI</AssemblyName>
     <RootNamespace>AutumnBox.GUI</RootNamespace>
@@ -32,41 +32,19 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="Resources\Icons\icon.ico" />
-    <None Remove="Resources\Icons\Menu\cmd.png" />
-    <None Remove="Resources\Icons\Menu\debug.png" />
-    <None Remove="Resources\Icons\Menu\donate.png" />
-    <None Remove="Resources\Icons\Menu\exit.png" />
-    <None Remove="Resources\Icons\Menu\guide-book.png" />
-    <None Remove="Resources\Icons\Menu\icon.png" />
-    <None Remove="Resources\Icons\Menu\powershell.png" />
-    <None Remove="Resources\Icons\Menu\settings.png" />
-    <None Remove="Resources\Icons\new_leaf.ico" />
-    <None Remove="Resources\Images\android_phone.png" />
-    <None Remove="Resources\Images\android_phone2.png" />
-    <None Remove="Resources\Images\donate_alishop.png" />
-    <None Remove="Resources\Images\donate_pot4winter.png" />
-    <None Remove="Resources\Images\donate_wechatpay.jpg" />
-    <None Remove="Resources\Images\github.png" />
-    <None Remove="Resources\Images\icon.png" />
-    <None Remove="Resources\Sounds\ok.wav" />
-  </ItemGroup>
-
-  <ItemGroup>
     <EmbeddedResource Include="Resources\Sounds\ok.wav">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </EmbeddedResource>
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
     <PackageReference Include="CommandLineParser" Version="2.9.1" />
-    <PackageReference Include="HandyControl" Version="3.5.1" />
     <PackageReference Include="SharpZipLib" Version="1.4.2" />
     <PackageReference Include="System.Management" Version="10.0.0" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Page Include="App.xaml" />
+    <PackageReference Include="System.Windows.Extensions" Version="10.0.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -74,137 +52,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Resources\Icons\icon.ico" />
-    <Resource Include="Resources\Icons\Menu\cmd.png" />
-    <Resource Include="Resources\Icons\Menu\debug.png" />
-    <Resource Include="Resources\Icons\Menu\donate.png" />
-    <Resource Include="Resources\Icons\Menu\exit.png" />
-    <Resource Include="Resources\Icons\Menu\guide-book.png" />
-    <Resource Include="Resources\Icons\Menu\icon.png" />
-    <Resource Include="Resources\Icons\Menu\powershell.png" />
-    <Resource Include="Resources\Icons\Menu\settings.png" />
-    <Resource Include="Resources\Icons\new_leaf.ico" />
-    <Resource Include="Resources\Images\android_phone.png" />
-    <Resource Include="Resources\Images\android_phone2.png" />
-    <Resource Include="Resources\Images\donate_alishop.png" />
-    <Resource Include="Resources\Images\donate_pot4winter.png" />
-    <Resource Include="Resources\Images\donate_wechatpay.jpg" />
-    <Resource Include="Resources\Images\github.png" />
-    <Resource Include="Resources\Images\icon.png" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Page Update="Resources\CommonResources.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Resources\Converters.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Resources\Languages\en-US.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Resources\Languages\zh-CN.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Resources\Themes\ThemeDark.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Resources\Themes\ThemeLight.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Controls\DeviceDash.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Controls\DeviceSelector.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Controls\ExtensionsFinder.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Controls\MainMenu.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Controls\PanelAbout.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Controls\PanelUpdateLogs.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Controls\StatusBar.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Controls\TabsViewer.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Controls\XCardsViewer.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\SubWindowViews\Guide.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\SubWindowViews\LeafUIChoiceView.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\SubWindowViews\LeafUIInputView.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\SubWindowViews\LeafUIMessageView.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\SubWindowViews\LeafUISingleSelectView.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\SubWindowViews\LeafUIYNView.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Windows\AboutWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Windows\ChoiceWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Windows\DonateWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Windows\ExceptionWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Windows\InputWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Windows\LeafWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Windows\LibsWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Windows\LicenseWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Windows\LoadingWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Windows\LogWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Windows\MainWindowV3.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Windows\MessageWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Windows\OpenSourceWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Windows\SettingsWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Windows\StartupWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Views\Windows\YNWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
+    <AvaloniaResource Include="Resources\Icons\**\*.ico" />
+    <AvaloniaResource Include="Resources\Icons\**\*.png" />
+    <AvaloniaResource Include="Resources\Images\**\*.png" />
+    <AvaloniaResource Include="Resources\Images\**\*.jpg" />
   </ItemGroup>
 
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">

@@ -9,7 +9,6 @@ using AutumnBox.Leafx.Enhancement.ClassTextKit;
 using AutumnBox.OpenFramework.Extension;
 using AutumnBox.OpenFramework.Extension.Leaf;
 using AutumnBox.OpenFramework.Open.LKit;
-using Microsoft.Win32;
 
 namespace AutumnBox.CoreModules.Extensions.Fastboot
 {
@@ -31,26 +30,23 @@ namespace AutumnBox.CoreModules.Extensions.Fastboot
             var text = ClassTextReaderCache.Acquire<EFlashBoot>();
 
             ui.Show();
-            OpenFileDialog fileDialog = new OpenFileDialog();
-            fileDialog.Reset();
-            fileDialog.Title = text["EFlashBootSelectingTitle"];
-            fileDialog.Filter = text["EFlashBootSelectingFilter"];
-
-            fileDialog.Multiselect = false;
-            if (fileDialog.ShowDialog() == true)
+            var files = FilePickerHelper.PickFiles(text["EFlashBootSelectingTitle"], false,
+                ("Image file", new[] { "*.img" }), ("Any file", new[] { "*.*" }));
+            if (files.Count > 0)
             {
+                string fileName = files[0];
                 bool? slot = device.GetSlot();
                 if (slot.HasValue)
                 {
                     //Support A/B slot
                     executor.OutputReceived += (s, e) => ui.WriteLineToDetails(e.Text);
-                    var result = executor.Fastboot(device, $"flash boot_{(slot.Value ? "a" : "b")} \"{fileDialog.FileName}\"");
+                    var result = executor.Fastboot(device, $"flash boot_{(slot.Value ? "a" : "b")} \"{fileName}\"");
                     ui.Finish(result.ExitCode == 0 ? StatusMessages.Success : StatusMessages.Failed);
                 }
                 else
                 {
                     executor.OutputReceived += (s, e) => ui.WriteLineToDetails(e.Text);
-                    var result = executor.Fastboot(device, $"flash boot \"{fileDialog.FileName}\"");
+                    var result = executor.Fastboot(device, $"flash boot \"{fileName}\"");
                     ui.Finish(result.ExitCode == 0 ? StatusMessages.Success : StatusMessages.Failed);
                 }
             }

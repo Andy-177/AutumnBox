@@ -19,7 +19,7 @@
 
 
 ![](https://img.shields.io/badge/C%23-14.0-brightgreen.svg)
-![](https://img.shields.io/badge/GUI-WPF-blue.svg)
+![](https://img.shields.io/badge/GUI-Avalonia-blue.svg)
 [![](https://img.shields.io/badge/开发者群-153424015-orange.svg)](https://jq.qq.com/?_wv=1027&k=M6X9BBCR)
 
  </div>
@@ -27,7 +27,7 @@
 ## 简介
 秋之盒是一个对[谷歌安卓调试桥(Android Debug Bridge)](https://developer.android.com/studio/command-line/adb/?gclid=CjwKCAjw4MP5BRBtEiwASfwAL0zKSD761d9W05bQmMc4Q7AjJSNvnfQrmdg3rvmfzkixmXfCqFbCyxoCu3gQAvD_BwE&gclsrc=aw.ds)命令行工具进行图形化封装的微软视窗操作系统应用。   
 “方便小白，帮助老鸟”
-- 技术关键词: C# / .NET 10 / WPF / ADB
+- 技术关键词: C# / .NET 10 / Avalonia / ADB
 - 支持的操作系统: Windows 10+
 - 运行环境/框架技术: `.NET 10` (发布时已自带运行时)
 

@@ -1,4 +1,4 @@
-﻿using AutumnBox.Leafx.Enhancement.ClassTextKit;
+using AutumnBox.Leafx.Enhancement.ClassTextKit;
 using AutumnBox.Leafx.ObjectManagement;
 using AutumnBox.Logging;
 using System;
@@ -7,7 +7,7 @@ using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Windows;
+using Avalonia.Controls;
 
 namespace AutumnBox.GUI.Util.Loader
 {

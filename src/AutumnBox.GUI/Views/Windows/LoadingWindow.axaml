@@ -1,0 +1,22 @@
+<Window x:Class="AutumnBox.GUI.Views.Windows.LoadingWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        FontFamily="{DynamicResource AutumnBox.Font}"
+        ShowInTaskbar="False"
+        SystemDecorations="None"
+        BorderBrush="{DynamicResource PrimaryLightBrush}"
+        BorderThickness="1"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+         Background="White"
+        Title="LoadingWindow" MinHeight="100" MinWidth="350" Height="100" Width="333" PointerPressed="Window_MouseDown">
+    <Grid>
+        <StackPanel Orientation="Vertical" Margin="10">
+            <ProgressBar IsIndeterminate="True"/>
+            <TextBlock HorizontalAlignment="Center" FontSize="25" Margin="0,20,0,0" VerticalAlignment="Center" Text="{DynamicResource LoadingWindowMessage}"/>
+        </StackPanel>
+    </Grid>
+</Window>

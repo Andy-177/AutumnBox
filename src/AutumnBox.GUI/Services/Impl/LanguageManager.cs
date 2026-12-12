@@ -1,4 +1,4 @@
-﻿using AutumnBox.GUI.Resources.Languages;
+using AutumnBox.GUI.Resources.Languages;
 using AutumnBox.GUI.Util;
 using AutumnBox.Leafx.Container.Support;
 using AutumnBox.Leafx.ObjectManagement;
@@ -6,7 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows;
+using Avalonia.Controls;
 
 namespace AutumnBox.GUI.Services.Impl
 {
@@ -92,7 +92,7 @@ namespace AutumnBox.GUI.Services.Impl
 
                 this.Code = langCode;
                 this.Name = langName;
-                this.Resource = new ResourceDictionary() { Source = new Uri(langFileUri) };
+                this.Resource = (ResourceDictionary)Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(new Uri(langFileUri), null);
             }
 
             public override bool Equals(object obj)

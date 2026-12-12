@@ -29,7 +29,7 @@ namespace AutumnBox.GUI.Util.Loader
         private void InitErrorHandlerSystem()
         {
 #if !DEBUG
-            App.Current.DispatcherUnhandledException += FatalHandler.Current_DispatcherUnhandledException;
+            Avalonia.Threading.Dispatcher.UIThread.UnhandledException += FatalHandler.Current_DispatcherUnhandledException;
 #endif
         }
 

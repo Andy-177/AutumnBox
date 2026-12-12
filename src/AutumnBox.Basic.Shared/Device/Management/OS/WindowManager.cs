@@ -5,7 +5,6 @@
 *************************************************/
 using System;
 using System.Text.RegularExpressions;
-using System.Windows;
 using AutumnBox.Basic.Calling;
 using AutumnBox.Basic.Data;
 using AutumnBox.Basic.Exceptions;

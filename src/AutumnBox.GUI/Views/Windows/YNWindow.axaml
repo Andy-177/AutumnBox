@@ -1,0 +1,33 @@
+<Window x:Class="AutumnBox.GUI.Views.Windows.YNWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        FontFamily="{DynamicResource AutumnBox.Font}"
+        SystemDecorations="None"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        BorderThickness="1"
+        BorderBrush="{DynamicResource PrimaryLightBrush}"
+        PointerPressed="Window_MouseDown"
+        Title="This is your choice!" 
+        ShowInTaskbar="False"
+       Height="190" Width="300">
+    <Grid>
+        <DockPanel>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Bottom">
+                <Grid Width="150">
+                    <Button FontSize="12" HorizontalAlignment="Center" Click="Button_Click_1" Margin="5"  Content="{Binding BtnNO}"/>
+                </Grid>
+                <Grid Width="150">
+                    <Button FontSize="12" HorizontalAlignment="Center" Click="Button_Click" Margin="5" Content="{Binding BtnYES}"/>
+                </Grid>
+
+            </StackPanel>
+            <ScrollViewer DockPanel.Dock="Bottom" Margin="5">
+                <TextBlock PointerPressed="Window_MouseDown" DockPanel.Dock="Top" FontSize="15" TextWrapping="Wrap" Text="{Binding Message}"/>
+            </ScrollViewer>
+        </DockPanel>
+    </Grid>
+</Window>

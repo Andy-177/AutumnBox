@@ -1,19 +1,17 @@
-﻿using System;
+﻿using Avalonia.Data.Converters;
+using System;
 using System.Globalization;
-using System.Windows;
-using System.Windows.Data;
 
 namespace AutumnBox.GUI.Util.UI.Converters
 {
-    [ValueConversion(typeof(object), typeof(Visibility), ParameterType = typeof(object))]
     class ObjectEqualsToVisibilityConverter : IValueConverter
     {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
-            return value.Equals(parameter) ? Visibility.Visible : Visibility.Collapsed;
+            return value?.Equals(parameter) ?? parameter == null;
         }
 
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
             throw new NotImplementedException();
         }
